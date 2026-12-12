@@ -1,0 +1,68 @@
+[
+  {
+    "id": "award-1",
+    "title": "[Award name 1]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Competition",
+    "level": "International",
+    "year": 2026,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": true
+  },
+  {
+    "id": "award-2",
+    "title": "[Award name 2]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Academic",
+    "level": "National",
+    "year": 2026,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": true
+  },
+  {
+    "id": "award-3",
+    "title": "[Award name 3]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Scholarship",
+    "level": "National",
+    "year": 2025,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": true
+  },
+  {
+    "id": "award-4",
+    "title": "[Award name 4]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Leadership",
+    "level": "Campus",
+    "year": 2025,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": false
+  },
+  {
+    "id": "award-5",
+    "title": "[Award name 5]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": false
+  },
+  {
+    "id": "award-6",
+    "title": "[Award name 6]",
+    "organizer": "[Organizer]",
+    "rank": "[Rank, e.g. 1st place of N teams]",
+    "category": "Academic",
+    "level": "Campus",
+    "year": 2024,
+    "whatItTook": "[One sentence on what it took to win.]",
+    "pinned": false
+  }
+]

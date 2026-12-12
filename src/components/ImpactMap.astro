@@ -1,0 +1,66 @@
+---
+/**
+ * Inline SVG map of Indonesia with the 7 regions marked.
+ * interactive=true: markers link to the region cards below (#region-id).
+ * Province shapes come from src/data/indonesia-map.json (see its `source`).
+ */
+import map from '../data/indonesia-map.json';
+import { tbd } from '../lib/format';
+interface Region { id: string; name: string; province: string; lon: number; lat: number; order: number }
+interface Props { regions: Region[]; interactive?: boolean; caption?: string }
+const { regions, interactive = false, caption } = Astro.props;
+const [lon0, lon1, , lat1] = map.bounds;
+const [, , W] = map.viewBox.split(' ').map(Number);
+const sx = W / (lon1 - lon0);
+const pos = (r: Region) => ({ x: (r.lon - lon0) * sx, y: (lat1 - r.lat) * sx });
+const highlighted = new Set(regions.map((r) => r.province.toLowerCase()));
+---
+<figure class="imap" data-interactive={interactive ? 'true' : undefined}>
+  <svg viewBox={map.viewBox} role={interactive ? 'group' : 'img'} aria-labelledby="imap-title">
+    <title id="imap-title">Map of Indonesia with {regions.length} regions marked. The same regions are listed in text below the map.</title>
+    <g class="imap__land">
+      {map.provinces.map((p) => (
+        <path d={p.d} class:list={[highlighted.has(p.name.toLowerCase()) && 'is-on']}><title>{p.name}</title></path>
+      ))}
+    </g>
+    <g class="imap__marks">
+      {regions.map((r) => {
+        const { x, y } = pos(r);
+        const mark = (
+          <g class="imap__mark" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+            <circle r="15" class="imap__halo" />
+            <circle r="9" class="imap__dot" />
+            <text y="4" text-anchor="middle">{r.order}</text>
+          </g>
+        );
+        return interactive ? (
+          <a href={`#${r.id}`} aria-label={`${r.order}. ${r.name.replace(/[\[\]]/g, '')}, see details`}>{mark}</a>
+        ) : mark;
+      })}
+    </g>
+  </svg>
+  {caption && <figcaption class="small muted" set:html={tbd(caption)} />}
+</figure>
+<style>
+  .imap { margin: 0; }
+  .imap svg { width: 100%; height: auto; overflow: visible; }
+  .imap__land path {
+    fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
+    stroke: var(--paper);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+  }
+  .imap__land path.is-on { fill: color-mix(in oklab, var(--accent) 30%, var(--paper)); }
+  .imap__halo { fill: var(--accent); opacity: 0.16; }
+  .imap__dot { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+  .imap__mark text {
+    fill: var(--accent-ink);
+    font: 700 11px/1 var(--font-sans);
+    pointer-events: none;
+  }
+  .imap a { cursor: pointer; outline: none; }
+  .imap a .imap__halo { transition: opacity var(--dur-hover) ease; }
+  .imap a:hover .imap__halo { opacity: 0.35; }
+  .imap a:focus-visible .imap__halo { opacity: 1; fill: none; stroke: var(--focus); stroke-width: 2.5; }
+  figcaption { margin-top: var(--s-2); }
+</style>

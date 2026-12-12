@@ -1,0 +1,48 @@
+---
+/** Sticky table of contents with scrollspy (aria-current on the active section). */
+interface Props { items: { id: string; text: string }[]; minutes: number }
+const { items, minutes } = Astro.props;
+---
+<nav class="toc" aria-label="On this page">
+  <p class="toc__time small">{minutes} min read</p>
+  <ol>
+    {items.map((it) => (
+      <li><a href={`#${it.id}`}>{it.text}</a></li>
+    ))}
+  </ol>
+</nav>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const map = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const targets = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (targets.length && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        const first = targets.find((t) => visible.has(t.id));
+        if (!first) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        map.get(first.id)?.setAttribute('aria-current', 'true');
+      },
+      { rootMargin: '-15% 0px -70% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
+<style>
+  .toc { position: sticky; top: calc(var(--header-h) + var(--s-5)); font-size: var(--step--1); }
+  .toc__time { color: var(--ink-muted); margin-bottom: var(--s-3); }
+  .toc ol { list-style: none; padding: 0; border-left: 1px solid var(--rule); }
+  .toc a {
+    display: block;
+    padding: var(--s-1) 0 var(--s-1) var(--s-3);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+  }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current='true'] { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+</style>

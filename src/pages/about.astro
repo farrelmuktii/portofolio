@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import { site } from '../data/site';
+import { resume } from '../data/resume';
+import { tbd, url } from '../lib/format';
+---
+<BaseLayout title="About" description="Why I work in finance, why I care about evidence, and how I approach a problem.">
+  <div class="wrap about">
+    <div class="about__text">
+      <h1>About</h1>
+      <div class="prose">
+        <p set:html={tbd("I'm Farrel, a finance student at [university]. [One or two sentences on why finance: the moment or question that pulled you in.]")} />
+        <p set:html={tbd('[Why evidence matters to you. For example: a number only helps someone decide if they can see where it came from. That is why every case study here comes with the model and the report.]')} />
+        <p set:html={tbd('[The Indonesian context: what teaching in 7 regions taught you about how financial decisions look outside Jakarta, and how that shapes your work.]')} />
+      </div>
+
+      <section aria-labelledby="skills-title" class="about__section">
+        <h2 id="skills-title">Skills, with evidence</h2>
+        <p class="muted">Each skill links to the work where I used it.</p>
+        <ul class="skills">
+          <li><strong>Excel financial modelling</strong>: <a href={url('/work/antam-dcf')}>see the Antam valuation</a></li>
+          <li><strong>Equity valuation (DCF, comparables)</strong>: <a href={url('/work/adro-dcf')}>see the ADRO valuation</a></li>
+          <li><strong>Power BI dashboards</strong>: <a href={url('/work/ojk-inclusion-dashboard')}>see the OJK dashboard</a></li>
+          <li><strong>Teaching and facilitation</strong>: <a href={url('/impact')}>see the 7 regions</a></li>
+          <li set:html={tbd('[Python / data analysis]: [link to evidence]')} />
+        </ul>
+      </section>
+
+      <section aria-labelledby="edu-title" class="about__section">
+        <h2 id="edu-title">Education</h2>
+        <ul class="plain">
+          {resume.education.map((e) => (
+            <li><strong set:html={tbd(e.school)} /><br /><span class="muted" set:html={tbd(`${e.degree}, ${e.dates}`)} /></li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="lang-title" class="about__section">
+        <h2 id="lang-title">Languages</h2>
+        <ul class="plain">
+          {resume.languages.map((l) => <li set:html={tbd(l)} />)}
+        </ul>
+      </section>
+
+      <p><a class="btn btn--primary" href={url('/resume')}>Read my resume</a></p>
+    </div>
+    <div class="about__photo">
+      <PhotoPlaceholder label={`[Portrait of ${site.shortName}: natural light, plain background, 4:5]`} />
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-8); padding-block: var(--s-8); }
+  .about__text { display: grid; gap: var(--s-6); align-content: start; }
+  .about__photo { position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; }
+  .about__section { display: grid; gap: var(--s-3); }
+  .about__section h2 { font-size: var(--step-2); }
+  .skills, .plain { padding-left: 1.1em; display: grid; gap: var(--s-2); max-width: var(--measure); }
+  .plain { list-style: none; padding: 0; }
+  @media (max-width: 52rem) {
+    .about { grid-template-columns: 1fr; }
+    .about__photo { position: static; order: -1; max-width: 18rem; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+/** Tufte-style margin note on wide screens; inline note on small screens. */
+const id = `sn-${Math.random().toString(36).slice(2, 8)}`;
+---
+<span class="sn"><label for={id} class="sn__mark" aria-label="Show note">*</label><input type="checkbox" id={id} class="sn__toggle" /><small class="sn__note"><slot /></small></span>
+<style>
+  .sn__mark { color: var(--accent); cursor: pointer; font-family: var(--font-sans); font-weight: 600; padding-inline: 0.15em; }
+  .sn__toggle { position: absolute; opacity: 0; pointer-events: none; }
+  .sn__toggle:focus-visible + .sn__note, .sn__toggle:focus-visible { outline: none; }
+  .sn__note {
+    display: none;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .sn__toggle:checked + .sn__note {
+    display: block;
+    margin: var(--s-2) 0;
+    padding-left: var(--s-3);
+    border-left: 2px solid var(--accent);
+  }
+  @media (min-width: 80rem) {
+    .sn__mark { pointer-events: none; }
+    .sn__note, .sn__toggle:checked + .sn__note {
+      display: block;
+      float: right;
+      clear: right;
+      width: 13rem;
+      margin: 0 -15.5rem 0 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+</style>

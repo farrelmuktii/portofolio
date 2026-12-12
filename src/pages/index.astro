@@ -1,0 +1,211 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import ImpactMap from '../components/ImpactMap.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { site, evidence, howIWork } from '../data/site';
+import { tbd, url } from '../lib/format';
+
+const work = (await getCollection('work', (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.id })).sort((a, b) => a.order - b.order);
+const awards = (await getCollection('awards'))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.year - a.data.year)
+  .slice(0, 3);
+---
+<BaseLayout>
+  <!-- 1. Hero: who, what, proof. The evidence notes are the page's one bold move. -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__main">
+      <p class="hero__name">{site.name}</p>
+      <h1 id="hero-title" class="hero__title">{site.headline}</h1>
+      <p class="hero__sub">
+        Finance student at <Fragment set:html={tbd(site.university)} />. I build valuation models<a class="ref" href="#ev-1" aria-label="Evidence 1">1</a>,
+        policy dashboards<a class="ref" href="#ev-2" aria-label="Evidence 2">2</a>, and have taught in 7 regions of Indonesia<a class="ref" href="#ev-3" aria-label="Evidence 3">3</a>.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href={url('/work')}>See case studies</a>
+        <a class="btn btn--secondary btn--lg" href={url(site.cv.path)} download>
+          {site.cv.label} <span class="btn__meta" set:html={`(${tbd(site.cv.meta)})`} />
+        </a>
+      </div>
+      <p class="hero__status small" set:html={tbd(`${site.availability} Based in ${site.city} (WIB, UTC+7).`)} />
+    </div>
+
+    <!-- 2. Proof strip, written as margin notes: every number links to its evidence. -->
+    <aside class="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title" class="evidence__title">Evidence</h2>
+      <ol class="evidence__list">
+        {evidence.map((e, i) => (
+          <li id={`ev-${i + 1}`} style={`--i:${i}`}>
+            <a href={url(e.href)}>
+              <span class="evidence__n" aria-hidden="true">{i + 1}</span>
+              <span class="evidence__value num" set:html={tbd(e.value)} />
+              <span class="evidence__label">{e.label}<span class="arrow" aria-hidden="true">&nbsp;→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </section>
+
+  <!-- 3. Selected work -->
+  <section class="section wrap" aria-labelledby="work-title">
+    <div class="section__head">
+      <h2 id="work-title">Selected work</h2>
+      <a class="link" href={url('/work')}>See all case studies<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
+    </div>
+    <ol class="plist">
+      {work.map((entry) => <ProjectRow entry={entry} />)}
+    </ol>
+  </section>
+
+  <!-- 4. Impact snippet -->
+  <section class="section wrap impact-snip" aria-labelledby="impact-title">
+    <div class="impact-snip__text">
+      <h2 id="impact-title">Teaching and leading in 7 regions</h2>
+      <p class="lede">Outside the spreadsheet, I have taught and run programmes across Indonesia. Each region on the map has a short record of what I did and what changed.</p>
+      <dl class="agg">
+        <div><dt>Regions</dt><dd class="num">7</dd></div>
+        <div><dt>People reached</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
+        <div><dt>Years</dt><dd class="num"><span class="tbd">[YYYY–YYYY]</span></dd></div>
+      </dl>
+      <a class="link" href={url('/impact')}>See the 7 regions<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
+    </div>
+    <a class="impact-snip__map" href={url('/impact')} aria-label="Open the Leadership and Impact page">
+      <ImpactMap regions={regions} />
+    </a>
+  </section>
+
+  <!-- 5. Selected awards -->
+  <section class="section wrap" aria-labelledby="awards-title">
+    <div class="section__head">
+      <h2 id="awards-title">Selected awards</h2>
+      <a class="link" href={url('/awards')}>Show all awards<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
+    </div>
+    <ol class="top-awards">
+      {awards.map((a) => (
+        <li>
+          <span class="top-awards__year num">{a.data.year}</span>
+          <h3 set:html={tbd(a.data.title)} />
+          <p class="small muted"><Fragment set:html={tbd(a.data.rank)} />, <Fragment set:html={tbd(a.data.organizer)} /></p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 6. How I work -->
+  <section class="section wrap how" aria-labelledby="how-title">
+    <h2 id="how-title" class="how__title">How I work</h2>
+    <p class="how__text">{howIWork}</p>
+  </section>
+
+  <!-- 7. Close and contact -->
+  <section class="section wrap close" aria-labelledby="close-title">
+    <h2 id="close-title">If you are hiring for <span class="tbd">[banking, consulting or investment]</span> roles, I would like to hear from you.</h2>
+    <p class="lede">Email is the fastest way to reach me. I usually reply within 2 working days.</p>
+    <div class="close__actions">
+      <CopyEmail size="lg" />
+    </div>
+    <p class="close__more">
+      <a class="link" href={site.linkedin} rel="me noopener">Connect on LinkedIn</a>
+      <a class="link" href={url(site.cv.path)} download>Download CV (PDF)</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+    gap: var(--s-8);
+    padding-block: var(--s-8) var(--s-8);
+    align-items: end;
+  }
+  .hero__name { font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-4); }
+  .hero__title { font-size: var(--step-5); max-width: 17ch; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+  .hero__sub { font-size: var(--step-1); max-width: 34rem; margin-top: var(--s-5); color: var(--ink); }
+  .ref {
+    font-family: var(--font-sans);
+    font-size: 0.65em;
+    font-weight: 700;
+    vertical-align: super;
+    line-height: 0;
+    padding-inline: 0.2em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .ref:hover { text-decoration: underline; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero__status { margin-top: var(--s-4); color: var(--ink-muted); }
+
+  .evidence { border-left: 1px solid var(--rule); padding-left: var(--s-5); }
+  .evidence__title { font-family: var(--font-sans); font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); }
+  .evidence__list { list-style: none; padding: 0; }
+  .evidence__list li { border-top: 1px solid var(--rule); }
+  .evidence__list li:first-child { border-top: 0; }
+  .evidence__list a {
+    display: grid;
+    grid-template-columns: 1.25rem auto;
+    grid-template-areas: 'n value' '. label';
+    column-gap: var(--s-2);
+    padding-block: var(--s-3);
+    text-decoration: none;
+  }
+  .evidence__list li:target a { background: var(--accent-soft); }
+  .evidence__n { grid-area: n; font-size: var(--step--1); font-weight: 700; color: var(--accent); padding-top: 0.55rem; }
+  .evidence__value { grid-area: value; font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.1; }
+  .evidence__label { grid-area: label; font-size: var(--step--1); color: var(--ink-muted); }
+  .evidence__list a:hover .evidence__label { color: var(--ink); text-decoration: underline; }
+
+  /* One orchestrated load moment: notes settle in after the headline. */
+  @media (prefers-reduced-motion: no-preference) {
+    .evidence__list li { animation: settle 420ms var(--ease-out) both; animation-delay: calc(160ms + var(--i) * 60ms); }
+    @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .evidence__list li { animation: fade 300ms ease both; animation-duration: 300ms !important; }
+    @keyframes fade { from { opacity: 0; } }
+  }
+
+  .plist { padding: 0; }
+
+  /* Impact */
+  .impact-snip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; }
+  .impact-snip__text { display: grid; gap: var(--s-5); justify-items: start; }
+  .impact-snip__map { display: block; border-radius: var(--radius); }
+  .agg { display: flex; flex-wrap: wrap; gap: var(--s-6); }
+  .agg dt { font-size: var(--step--1); color: var(--ink-muted); }
+  .agg dd { font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.2; }
+
+  /* Awards */
+  .top-awards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .top-awards li { border-top: 2px solid var(--ink); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .top-awards__year { font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); }
+  .top-awards h3 { font-weight: 500; }
+
+  /* How I work */
+  .how { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: var(--s-6); }
+  .how__title { font-size: var(--step-2); }
+  .how__text { font-family: var(--font-serif); font-size: var(--step-2); line-height: 1.45; max-width: 36rem; }
+
+  /* Close */
+  .close { display: grid; gap: var(--s-5); }
+  .close h2 { font-size: var(--step-4); max-width: 24ch; font-weight: 400; }
+  .close__more { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: 1fr; gap: var(--s-6); padding-top: var(--s-6); }
+    .evidence { border-left: 0; padding-left: 0; border-top: 2px solid var(--ink); padding-top: var(--s-3); }
+    .evidence__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); }
+    .evidence__list li:nth-child(2) { border-top: 0; }
+    .impact-snip, .how { grid-template-columns: 1fr; }
+    .top-awards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 30rem) {
+    .evidence__list { grid-template-columns: 1fr; }
+    .evidence__list li:nth-child(2) { border-top: 1px solid var(--rule); }
+    .hero__actions .btn { width: 100%; }
+  }
+</style>

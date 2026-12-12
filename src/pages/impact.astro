@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImpactMap from '../components/ImpactMap.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import map from '../data/indonesia-map.json';
+import { tbd } from '../lib/format';
+
+const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.id })).sort((a, b) => a.order - b.order);
+---
+<BaseLayout title="Leadership and impact" description="Teaching and programme leadership in 7 regions of Indonesia: what I did in each region, who it reached and what changed.">
+  <div class="wrap page-head">
+    <h1>Leadership and impact</h1>
+    <p class="lede">I have taught and led programmes in 7 regions of Indonesia. Select a number on the map, or read the list below, to see what I did in each place and what changed.</p>
+    <dl class="agg">
+      <div><dt>Regions</dt><dd class="num">7</dd></div>
+      <div><dt>People reached</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
+      <div><dt>Programmes led</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
+      <div><dt>Period</dt><dd class="num"><span class="tbd">[YYYY–YYYY]</span></dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap" aria-label="Map">
+    <ImpactMap regions={regions} interactive caption={`Marker positions are placeholders until the real regions are confirmed. Base map: ${map.source}`} />
+  </section>
+
+  <section class="wrap regions" aria-labelledby="regions-title">
+    <h2 id="regions-title">The 7 regions</h2>
+    <ol class="regions__list">
+      {regions.map((r) => (
+        <li id={r.id} class="region" tabindex="-1">
+          <div class="region__text">
+            <p class="region__n num" aria-hidden="true">{r.order}</p>
+            <h3><Fragment set:html={tbd(r.name)} />, <Fragment set:html={tbd(r.province)} /></h3>
+            <p class="region__meta small"><Fragment set:html={tbd(r.role)} /><br /><Fragment set:html={tbd(r.dates)} /></p>
+            <dl class="region__facts">
+              <div><dt>Reached</dt><dd set:html={tbd(r.reached)} /></div>
+              <div><dt>What I did</dt><dd set:html={tbd(r.did)} /></div>
+              <div><dt>What changed</dt><dd set:html={tbd(r.outcome)} /></div>
+            </dl>
+          </div>
+          <PhotoPlaceholder label={`[Photo: ${r.photoAlt ?? 'region'}]`} ratio="4 / 3" class="region__photo" />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap timeline-sec" aria-labelledby="timeline-title">
+    <h2 id="timeline-title">Timeline</h2>
+    <ol class="timeline">
+      {regions.map((r) => (
+        <li>
+          <span class="timeline__date small" set:html={tbd(r.dates)} />
+          <span class="timeline__what"><Fragment set:html={tbd(r.role)} />, <Fragment set:html={tbd(r.name)} /></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--s-8) var(--s-6); display: grid; gap: var(--s-5); }
+  .agg { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); }
+  .agg dt { font-size: var(--step--1); color: var(--ink-muted); }
+  .agg dd { font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.2; }
+  .regions { padding-top: var(--s-8); }
+  .regions h2 { margin-bottom: var(--s-5); }
+  .regions__list { list-style: none; padding: 0; }
+  .region {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--s-6);
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: calc(var(--header-h) + var(--s-4));
+    outline: none;
+  }
+  .region:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: var(--s-5); }
+  .region__text { display: grid; gap: var(--s-3); align-content: start; }
+  .region__n { font-size: var(--step--1); font-weight: 700; color: var(--accent); }
+  .region__meta { color: var(--ink-muted); }
+  .region__facts { display: grid; gap: var(--s-3); max-width: var(--measure); }
+  .region__facts dt { font-size: var(--step--1); color: var(--ink-muted); }
+  .timeline-sec { padding-top: var(--s-8); }
+  .timeline-sec h2 { margin-bottom: var(--s-5); }
+  .timeline { list-style: none; padding: 0 0 0 var(--s-5); border-left: 1px solid var(--rule-strong); display: grid; gap: var(--s-4); max-width: var(--measure); }
+  .timeline li { display: grid; gap: var(--s-1); position: relative; }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--s-5) - 4px);
+    top: 0.5em;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline__date { color: var(--ink-muted); }
+  @media (max-width: 48rem) {
+    .region { grid-template-columns: 1fr; }
+  }
+</style>

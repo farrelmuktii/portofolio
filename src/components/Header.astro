@@ -1,0 +1,133 @@
+---
+import { site, nav } from '../data/site';
+import { url } from '../lib/format';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => {
+  const full = url(href);
+  return path === full || path.startsWith(`${full}/`);
+};
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href={url('/')} aria-label={`${site.name}, home`}>
+      <span class="wordmark__full">{site.name}</span>
+      <span class="wordmark__short" aria-hidden="true">Farrel M. Attallah</span>
+    </a>
+
+    <button class="btn btn--ghost menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="btn btn--primary btn--sm" href={url(site.cv.path)} download>
+          {site.cv.label}<span class="visually-hidden"> (PDF)</span>
+        </a>
+        <ThemeToggle />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+      nav.dataset.open = String(open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header__inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+  .wordmark {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.005em;
+    padding-block: var(--s-2);
+  }
+  .wordmark__short { display: none; }
+
+  .site-nav { display: flex; align-items: center; gap: var(--s-5); }
+  .site-nav ul { display: flex; gap: var(--s-1); list-style: none; padding: 0; }
+  .site-nav ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: var(--s-3);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    transition: color var(--dur-hover) ease;
+  }
+  .site-nav ul a:hover { color: var(--ink); text-decoration-line: underline; }
+  .site-nav ul a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--accent);
+  }
+  .site-nav__actions { display: flex; align-items: center; gap: var(--s-2); }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 54rem) {
+    .menu-toggle { display: inline-flex; }
+    .site-nav {
+      display: none;
+      position: absolute;
+      inset: var(--header-h) 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-4);
+      padding: var(--s-4) var(--gutter) var(--s-6);
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .site-nav[data-open='true'] { display: flex; }
+    .site-nav ul { flex-direction: column; }
+    .site-nav ul a { min-height: 48px; font-size: var(--step-1); color: var(--ink); padding-inline: 0; }
+    .site-nav__actions { justify-content: space-between; }
+    .site-nav__actions .btn--primary { --h: 48px; flex: 1; }
+  }
+  @media (max-width: 26rem) {
+    .wordmark__full { display: none; }
+    .wordmark__short { display: inline; }
+  }
+</style>
