@@ -1,0 +1,145 @@
+---
+/**
+ * Awards with filter chips (category, level, year). Filters live in the URL
+ * (?level=national&year=2025) so a filtered view can be shared.
+ * Without JavaScript the full list still shows.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { tbd } from '../lib/format';
+interface Props { awards: CollectionEntry<'awards'>[]; filters?: boolean }
+const { awards, filters = true } = Astro.props;
+const sorted = [...awards].sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.year - a.data.year);
+const uniq = <T,>(xs: T[]) => [...new Set(xs)];
+const groups = [
+  { key: 'category', label: 'Category', values: ['Competition', 'Academic', 'Scholarship', 'Leadership'] },
+  { key: 'level', label: 'Level', values: ['International', 'National', 'Campus'] },
+  { key: 'year', label: 'Year', values: uniq(sorted.map((a) => String(a.data.year))).sort().reverse() },
+];
+const total = sorted.length;
+---
+<div class="awards" data-total={total}>
+  {filters && (
+    <div class="awards__filters no-print" hidden data-filters>
+      {groups.map((g) => (
+        <div class="awards__group" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`}>
+          <span class="awards__group-label small">{g.label}</span>
+          <div class="chips">
+            {g.values.map((v) => (
+              <button type="button" class="chip" aria-pressed="false" data-key={g.key} data-value={v.toLowerCase()}>{v}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="awards__status">
+        <p role="status" aria-live="polite" class="small" data-count>Showing all {total} awards</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-clear hidden>Clear filters</button>
+      </div>
+    </div>
+  )}
+
+  <ol class="awards__list">
+    {sorted.map((a) => (
+      <li class="award" data-category={a.data.category.toLowerCase()} data-level={a.data.level.toLowerCase()} data-year={String(a.data.year)}>
+        <div class="award__year num">{a.data.year}</div>
+        <div class="award__main">
+          <h3 class="award__title" set:html={tbd(a.data.title)} />
+          <p class="award__line"><Fragment set:html={tbd(a.data.rank)} />, <Fragment set:html={tbd(a.data.organizer)} /></p>
+          {a.data.whatItTook && <p class="award__took small muted" set:html={tbd(a.data.whatItTook)} />}
+        </div>
+        <div class="award__side small">
+          <span class="award__tag">{a.data.level}</span>
+          <span class="award__tag">{a.data.category}</span>
+          {a.data.certificate && <a class="link" href={a.data.certificate}>View certificate</a>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="awards__empty" hidden data-empty>
+    No awards match these filters. <button type="button" class="link link-btn" data-clear>Clear filters to see all {total}.</button>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.awards').forEach((root) => {
+    const panel = root.querySelector<HTMLElement>('[data-filters]');
+    if (!panel) return;
+    panel.hidden = false;
+    const total = Number(root.dataset.total);
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+    const items = [...root.querySelectorAll<HTMLElement>('.award')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const clears = root.querySelectorAll<HTMLButtonElement>('[data-clear]');
+
+    const state = (): Record<string, string> => {
+      const s: Record<string, string> = {};
+      chips.forEach((c) => c.getAttribute('aria-pressed') === 'true' && (s[c.dataset.key!] = c.dataset.value!));
+      return s;
+    };
+    const render = (push = true) => {
+      const s = state();
+      let shown = 0;
+      items.forEach((li) => {
+        const ok = Object.entries(s).every(([k, v]) => li.dataset[k] === v);
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      const active = Object.keys(s).length > 0;
+      count.textContent = active ? `Showing ${shown} of ${total} awards` : `Showing all ${total} awards`;
+      empty.hidden = shown !== 0;
+      clears[0].hidden = !active;
+      if (push) {
+        const u = new URL(location.href);
+        ['category', 'level', 'year'].forEach((k) => (s[k] ? u.searchParams.set(k, s[k]) : u.searchParams.delete(k)));
+        history.replaceState(null, '', u);
+      }
+    };
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        const on = c.getAttribute('aria-pressed') !== 'true';
+        chips.filter((o) => o.dataset.key === c.dataset.key).forEach((o) => o.setAttribute('aria-pressed', 'false'));
+        c.setAttribute('aria-pressed', String(on));
+        render();
+      }),
+    );
+    clears.forEach((b) =>
+      b.addEventListener('click', () => {
+        chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        render();
+      }),
+    );
+    const params = new URLSearchParams(location.search);
+    chips.forEach((c) => params.get(c.dataset.key!) === c.dataset.value && c.setAttribute('aria-pressed', 'true'));
+    render(false);
+  });
+</script>
+
+<style>
+  .awards__filters { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .awards__group { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: var(--s-3); }
+  .awards__group-label { color: var(--ink-muted); font-weight: 600; }
+  .awards__status { display: flex; align-items: center; gap: var(--s-4); min-height: 40px; }
+  .awards__status p { color: var(--ink-muted); }
+  .awards__list { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+  .award {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 12rem;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+  .award[hidden] { display: none; }
+  .award__year { font-weight: 600; padding-top: 0.2rem; }
+  .award__title { font-size: var(--step-1); font-weight: 500; }
+  .award__line { margin-top: var(--s-1); }
+  .award__took { margin-top: var(--s-1); max-width: var(--measure); }
+  .award__side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+  .award__tag { color: var(--ink-muted); }
+  .awards__empty { padding: var(--s-6) 0; }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  @media (max-width: 44rem) {
+    .award { grid-template-columns: 3.5rem 1fr; }
+    .award__side { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+    .awards__group { grid-template-columns: 1fr; gap: var(--s-2); }
+  }
+</style>

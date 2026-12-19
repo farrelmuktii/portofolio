@@ -1,0 +1,73 @@
+---
+title: "Coal pays Alamtri's bills, but the smelter decides its future: about Rp4,710 a share in the base case"
+shortTitle: "Alamtri Resources (ADRO)"
+summary: "An integrated model of Alamtri Resources to 2030 that tests whether it can fund its move into aluminium without losing its financial strength, and values each business."
+question: "Can Alamtri fund its move into aluminium without losing its financial strength, and what is the business worth?"
+category: "Valuation"
+tags: ["DCF", "Coal", "Aluminium", "IDX"]
+tldr:
+  - "Question: can Alamtri fund an aluminium smelter without losing its financial strength, and what is it worth?"
+  - "Answer: about Rp4,710 per share in the base case (Rp2,552 bear, Rp7,064 bull), against Rp2,440 in the market on 28 October 2026."
+  - "Confidence: medium. Net debt peaks at 0.76x EBITDA at end-2026 and falls in every scenario; the biggest risk is a contractor rule that puts about USD2.0 billion of value under review."
+role: "Sole author"
+context: "Independent personal project"
+duration: "2026"
+tools: ["Excel", "Public filings"]
+date: 2026-11-17
+keyNumbers:
+  - { label: "Value per share, base case", value: "Rp4,710", note: "vs Rp2,440 market price, 28 Oct 2026" }
+  - { label: "Bear / bull", value: "Rp2,552 / Rp7,064" }
+  - { label: "EBITDA margin, FY2025", value: "41%", note: "PTBA and ANTM earned 11–12%" }
+  - { label: "Peak net debt / EBITDA", value: "0.76x", note: "End-2026, base case" }
+  - { label: "WACC", value: "11.5–11.8%", note: "Coal and services 11.5%, smelter 11.8%" }
+files:
+  - { label: "two-page summary", type: "PDF", date: "Nov 2026", href: "/files/adro-summary.pdf" }
+credits: []
+featured: true
+order: 2
+isValuation: true
+---
+import FootballField from '../../components/FootballField.astro';
+
+## Context and question
+
+Alamtri Resources (formerly Adaro) earns most of its money from coal, which has an end date: its reserves last until about 2050. It is now building an aluminium smelter. The question is whether it can fund that move without losing its financial strength, and what each business is worth.
+
+## Approach
+
+I answered in three steps: reading the statements, forecasting to 2030 in one integrated model, and valuing coal, mining services and the smelter separately, each with its own discount rate. Coal and services use 11.5% and the smelter 11.8%, built from a 5.0% US 10-year yield plus beta times a 6.69% equity premium for Indonesia. Long-term growth after 2031 is 2% for the smelter and 1% for services.
+
+| Base case, USD m | FY2024 | FY2025 | FY2026E | FY2027E | FY2030E |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Revenue | 2,079 | 1,874 | 2,614 | 3,428 | 3,457 |
+| EBITDA | 939 | 772 | 1,091 | 1,287 | 1,259 |
+| Net profit to shareholders | 570 | 448 | 630 | 680 | 705 |
+| Net debt / (net cash) | (826) | (223) | 832 | 377 | (833) |
+
+## Core chart
+
+<FootballField
+  title="The market price sits near the bear case"
+  unit="Estimated value per share, Rp"
+  description="The bear, base and bull scenarios give 2,552, 4,713 and 7,064 per share. The dashed line marks the market price of 2,440 on 28 October 2026, roughly the bear case plus a partial loss of the contracting business."
+  source="author's model."
+  min={0}
+  max={8000}
+  ticks={[0, 2000, 4000, 6000, 8000]}
+  rows={[{ label: 'DCF by business, 3 scenarios', low: 2552, high: 7064, mid: 4713 }]}
+  marker={{ label: 'Market Rp2,440', value: 2440 }}
+/>
+
+## What it means
+
+Coal is the largest piece of value (about USD3.5 billion). The smelter makes Alamtri bigger, not yet richer: revenue rises about 83% by 2027, but margins fall, and at USD750 a tonne it earns about its cost of capital. Debt is a 2026 problem, not a structural one. My recommendations: settle the contractor question first, publish the smelter's volumes, prices and unit cost, pay out what the business earns in cash during the ramp-up, let phase 1 earn its place before phase 2, and widen the customer base over time.
+
+## Risks and limitations
+
+- **The rulebook.** About 99% of services revenue comes from related parties, and Kepmen ESDM 365/2026 puts about USD2.0 billion of value under review. I treat this as a stress test, not a forecast.
+- **Estimates.** The smelter's cost and capex by business are my estimates from public data; 2026 is half actual, half forecast.
+- **No peer-multiple cross-check yet.**
+
+## What I would change
+
+I would add a peer-multiple check and model the contractor rule as explicit scenarios with probabilities, instead of a single stress test. The full 15-page report and the integrated Excel model are available on request.

@@ -1,0 +1,215 @@
+[
+  {
+    "id": "feb-ui-outstanding-2024",
+    "title": "Most Outstanding Student, Scientific Writing",
+    "organizer": "FEB UI",
+    "rank": "Selected from ~3,500 undergraduates",
+    "category": "Academic",
+    "level": "Campus",
+    "year": 2024,
+    "pinned": true,
+    "whatItTook": "Selected through portfolio review and faculty voting."
+  },
+  {
+    "id": "feb-ui-inspiring-2025",
+    "title": "Top 3 Most Inspiring Student, Inspiration Category",
+    "organizer": "FEB UI",
+    "rank": "Top 3 of ~3,500 undergraduates",
+    "category": "Leadership",
+    "level": "Campus",
+    "year": 2025,
+    "pinned": true,
+    "whatItTook": "Selected for academic, organisational and community impact."
+  },
+  {
+    "id": "aapg-2024",
+    "title": "International Sustainable Energy Competition",
+    "organizer": "AAPG",
+    "rank": "1st place",
+    "category": "Competition",
+    "level": "International",
+    "year": 2024,
+    "pinned": true
+  },
+  {
+    "id": "isic-2024",
+    "title": "ISIC International Essay Competition",
+    "organizer": "ISIC",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "International",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "imcc-2025",
+    "title": "IMCC MSS International Business Case Competition",
+    "organizer": "MSS FEB UI",
+    "rank": "Finalist",
+    "category": "Competition",
+    "level": "International",
+    "year": 2025,
+    "pinned": false
+  },
+  {
+    "id": "susilo-2025",
+    "title": "International Susilo Business Ethics Case Competition",
+    "organizer": "Susilo",
+    "rank": "Semifinalist",
+    "category": "Competition",
+    "level": "International",
+    "year": 2025,
+    "pinned": false
+  },
+  {
+    "id": "idea-2024",
+    "title": "International Ideas Competition",
+    "organizer": "IDEA Competition",
+    "rank": "4th place",
+    "category": "Competition",
+    "level": "International",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "wya-2024",
+    "title": "Fully funded scholarship, community service programme in Raja Ampat",
+    "organizer": "World Youth Action",
+    "rank": "Awardee",
+    "category": "Scholarship",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "hrm-2024",
+    "title": "HRM Business Case Competition",
+    "organizer": "HRM",
+    "rank": "1st place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "sdgs-2024",
+    "title": "SDGs Policy Implementation Challenge",
+    "organizer": "SDGs Policy Implementation Challenge",
+    "rank": "1st place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "aksara-2024",
+    "title": "Aksara National Essay Competition",
+    "organizer": "Aksara",
+    "rank": "1st place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "koin-2025",
+    "title": "KOIN",
+    "organizer": "FEB UNNES",
+    "rank": "Silver medal",
+    "category": "Competition",
+    "level": "National",
+    "year": 2025,
+    "pinned": false
+  },
+  {
+    "id": "unair-2025",
+    "title": "National Business Case Competition",
+    "organizer": "FEB UNAIR",
+    "rank": "3rd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2025,
+    "pinned": false
+  },
+  {
+    "id": "persona-2024",
+    "title": "Persona Business Case Competition",
+    "organizer": "Persona",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "megamic-2024",
+    "title": "Megamic Business Plan Competition",
+    "organizer": "Megamic",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "nvc-2024",
+    "title": "NVC Business Showcase Competition",
+    "organizer": "NVC",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "hospitour-2024",
+    "title": "Hospitour Paper Competition",
+    "organizer": "Hospitour",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "foa-2024",
+    "title": "FOA Business Case Competition",
+    "organizer": "FOA",
+    "rank": "3rd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2024,
+    "pinned": false
+  },
+  {
+    "id": "essays-1st-2023",
+    "title": "Nine national essay competitions: ETV, Motion, PISN, Biometric, Mindfest, Activation, Lesson, Gebyar HANI and SNAP",
+    "organizer": "Various organisers",
+    "rank": "1st place in each",
+    "category": "Competition",
+    "level": "National",
+    "year": 2023,
+    "pinned": false,
+    "whatItTook": "Plus 1st place in the Fantastic Jurnalistik Article Competition and the Malam Sastra Perspektif National Opinion Competition (2023)."
+  },
+  {
+    "id": "essays-2nd-2023",
+    "title": "Lingfest and FPKI National Essay Competitions",
+    "organizer": "Lingfest, FPKI",
+    "rank": "2nd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2023,
+    "pinned": false
+  },
+  {
+    "id": "essays-3rd-2023",
+    "title": "Open Submission, Ormagunnes, National Islamic Science, Icepro and Arusatha National Essay Competitions",
+    "organizer": "Various organisers",
+    "rank": "3rd place",
+    "category": "Competition",
+    "level": "National",
+    "year": 2023,
+    "pinned": false
+  }
+]

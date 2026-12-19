@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+import { tbd } from '../lib/format';
+interface Props { size?: 'md' | 'lg' }
+const { size = 'md' } = Astro.props;
+const email = site.email;
+const hrefEmail = email.replace(/[\[\]]/g, '');
+---
+<div class="copy-email" data-email={hrefEmail}>
+  <a class="copy-email__address" href={`mailto:${hrefEmail}`} set:html={tbd(email)} />
+  <button class:list={['btn', 'btn--secondary', size === 'lg' && 'btn--lg']} type="button" data-copy>
+    <svg class="ic ic-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+    <svg class="ic ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+    <span data-label>Copy email</span>
+  </button>
+  <p class="copy-email__status small" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.copy-email').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const label = box.querySelector<HTMLElement>('[data-label]')!;
+    const status = box.querySelector<HTMLElement>('[role="status"]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(box.dataset.email || '');
+        box.dataset.state = 'copied';
+        label.textContent = 'Copied';
+        status.textContent = 'Email copied. Paste it into your mail app.';
+      } catch {
+        box.dataset.state = 'error';
+        status.textContent = "Couldn't copy. Select the address above instead.";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        box.dataset.state = '';
+        label.textContent = 'Copy email';
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .copy-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+  }
+  .copy-email__address {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--ink);
+    text-decoration-color: var(--rule-strong);
+    overflow-wrap: anywhere;
+  }
+  .copy-email__status { flex-basis: 100%; min-height: 1.5em; color: var(--ink-muted); }
+  .ic-check { display: none; }
+  .copy-email[data-state='copied'] .ic-copy { display: none; }
+  .copy-email[data-state='copied'] .ic-check { display: block; color: var(--accent); }
+</style>

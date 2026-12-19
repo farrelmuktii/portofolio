@@ -1,0 +1,66 @@
+---
+/**
+ * Block 12: downloadable files with type, size and date.
+ * A file that is not in /public yet renders as a visible placeholder, not a broken link.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { tbd, url } from '../lib/format';
+interface FileItem { label: string; type: string; size?: string; date?: string; href: string }
+interface Props { files: FileItem[] }
+const { files } = Astro.props;
+const local = (href: string) => path.join(process.cwd(), 'public', href);
+const exists = (href: string) => /^https?:/.test(href) || fs.existsSync(local(href));
+/** File size from disk, so the label always matches the real file. */
+const sizeOf = (href: string) => {
+  if (/^https?:/.test(href) || !fs.existsSync(local(href))) return undefined;
+  const b = fs.statSync(local(href)).size;
+  return b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
+};
+---
+{files.length === 0 ? (
+  <p class="muted"><span class="tbd">[Add files: model (XLSX), report (PDF)]</span></p>
+) : (
+  <ul class="files">
+    {files.map((f) => {
+      const meta = [f.type, f.size ?? sizeOf(f.href), f.date].filter(Boolean).join(', ');
+      return (
+        <li class="files__item">
+          {exists(f.href) ? (
+            <a class="files__link" href={url(f.href)} download={f.type !== 'Link' ? '' : undefined} rel={f.type === 'Link' ? 'noopener' : undefined}>
+              <span class="files__label">{f.type === 'Link' ? f.label : `Download ${f.label}`}</span>
+              <span class="files__meta small" set:html={tbd(meta)} />
+            </a>
+          ) : (
+            <span class="files__link is-missing">
+              <span class="files__label">{f.label}</span>
+              <span class="files__meta small"><Fragment set:html={tbd(meta)} /><br /><span class="tbd">[file not uploaded yet: public{f.href}]</span></span>
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+)}
+<style>
+  .files { list-style: none; padding: 0; display: grid; gap: var(--s-2); max-width: var(--measure); }
+  .files__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+    min-height: 48px;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    transition: border-color var(--dur-hover) ease;
+  }
+  a.files__link:hover { border-color: var(--accent); }
+  .files__label { font-weight: 600; font-size: 1rem; }
+  .files__meta { color: var(--ink-muted); }
+  .is-missing { border-style: dashed; }
+</style>

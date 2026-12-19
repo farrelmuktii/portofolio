@@ -1,0 +1,81 @@
+[
+  {
+    "id": "raja-ampat",
+    "name": "Raja Ampat",
+    "province": "Papua Barat",
+    "lon": 130.6,
+    "lat": -0.45,
+    "role": "Coordinator of Education, World Youth Action",
+    "dates": "Dec 2024 – Feb 2025",
+    "reached": "~80 children",
+    "did": "Led an 8-member team delivering an education programme in remote Raja Ampat, on a fully funded scholarship.",
+    "photo": "/images/raja-ampat-papua.webp",
+    "photoAlt": "Farrel standing at a viewpoint above the islands of Raja Ampat",
+    "order": 1
+  },
+  {
+    "id": "banda-neira",
+    "name": "Banda Neira",
+    "province": "Maluku",
+    "lon": 129.9,
+    "lat": -4.52,
+    "role": "Coordinator of Education Division, Asa Tanpa Batas",
+    "dates": "May 2025 – Aug 2025",
+    "did": "Led a 15-member education team to design and run the field programme of Sekolah Pulau #5, coordinating with the OIM UI organising committee.",
+    "photo": "/images/banda-neira-maluku.webp",
+    "photoAlt": "Farrel sitting on a tree root by the sea, with Banda Neira's volcano behind him",
+    "order": 2
+  },
+  {
+    "id": "wae-rebo",
+    "name": "Wae Rebo",
+    "province": "Nusa Tenggara Timur",
+    "lon": 120.28,
+    "lat": -8.77,
+    "role": "Volunteer and mentor",
+    "did": "[Programme name, dates and what you did, in one sentence.]",
+    "photo": "/images/wae-rebo-ntt.webp",
+    "photoAlt": "Farrel with three Wae Rebo residents in front of a traditional cone-shaped house",
+    "order": 3
+  },
+  {
+    "id": "sukabumi",
+    "name": "Sukabumi",
+    "province": "Jawa Barat",
+    "lon": 106.93,
+    "lat": -6.92,
+    "role": "Head of Education Division, CANOPI Indonesia",
+    "dates": "Aug 2024 – Jan 2025",
+    "reached": "~30 students and 10–15 residents",
+    "did": "Led a 5-member team from FMIPA UI to design outreach and simulation programmes for an AAPG-funded renewable-energy project.",
+    "order": 4
+  },
+  {
+    "id": "bali",
+    "name": "Bali",
+    "province": "Bali",
+    "lon": 115.19,
+    "lat": -8.41,
+    "role": "Volunteer",
+    "did": "[Programme name, dates and what you did, in one sentence.]",
+    "order": 5
+  },
+  {
+    "id": "lombok",
+    "name": "Lombok",
+    "province": "Nusa Tenggara Barat",
+    "lon": 116.3,
+    "lat": -8.6,
+    "role": "Volunteer",
+    "did": "[Programme name, dates and what you did, in one sentence.]",
+    "order": 6
+  },
+  {
+    "id": "region-7",
+    "name": "[Region 7]",
+    "province": "[Province]",
+    "role": "[Role]",
+    "did": "[Programme name, dates and what you did, in one sentence.]",
+    "order": 7
+  }
+]

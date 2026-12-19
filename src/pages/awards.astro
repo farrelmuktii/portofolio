@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AwardsList from '../components/AwardsList.astro';
+import { site } from '../data/site';
+const awards = await getCollection('awards');
+---
+<BaseLayout title="Awards" description="Competition, academic, scholarship and leadership awards, each with the organiser, rank and a certificate link.">
+  <div class="wrap page-head">
+    <h1>Awards</h1>
+    <p class="lede">From 2023 to 2025 I entered 33 competitions and won 15 first places. Below are the ones I can name with organiser and rank, plus two faculty awards. Filter by category, level or year, then share the link to that view.</p>
+    <p class="small muted">Certificates for every award are in one folder: <a href={site.certificates} rel="noopener">open the certificate folder</a>.</p>
+  </div>
+  <section class="wrap" aria-labelledby="list-title">
+    <h2 id="list-title" class="visually-hidden">Award list</h2>
+    <AwardsList awards={awards} />
+  </section>
+</BaseLayout>
+<style>
+  .page-head { padding-block: var(--s-8) var(--s-6); display: grid; gap: var(--s-4); }
+</style>

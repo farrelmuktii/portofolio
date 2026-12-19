@@ -1,0 +1,69 @@
+---
+title: "Indonesians understand sharia finance three times more than they use it: a 30-point gap that education alone will not close"
+shortTitle: "Sharia financial inclusion brief"
+summary: "A policy brief and interactive data project on sharia financial inclusion, written for OJK's literacy and inclusion leadership, that shows the gap is about use, not knowledge."
+question: "Which policy steps would turn knowledge of sharia finance into actual use, and who needs to take them?"
+category: "Data & Policy"
+tags: ["Policy brief", "SNLIK", "OJK", "Dashboard"]
+tldr:
+  - "Question: why is sharia financial inclusion stuck at 13.24%, far below the 23% target for 2027?"
+  - "Answer: not mainly because of knowledge. Sharia literacy (43.07%) is about three times use; in conventional finance, use is higher than literacy. People use the services that sit in their everyday money flows."
+  - "Confidence: medium. SNLIK 2026 changed its survey coverage, so year-on-year changes show direction, not precise movement."
+role: "Sole author"
+context: "Self-initiated independent academic work; not an official OJK document"
+duration: "2026"
+tools: ["SNLIK data", "HTML/JavaScript dashboard", "Excel"]
+date: 2026-11-06
+keyNumbers:
+  - { label: "Sharia inclusion, 2026", value: "13.24%", note: "SNLIK 2026 (OJK, LPS, BPS)" }
+  - { label: "Sharia literacy, 2026", value: "43.07%", note: "Conventional: 69.57%" }
+  - { label: "Literacy-to-use gap, sharia", value: "30 pts", note: "Conventional use is about 24 pts above literacy" }
+  - { label: "Shortfall vs 2027 target", value: "≈9.5 pts", note: "Target 23% (PEPK Roadmap); author's extrapolation" }
+files:
+  - { label: "policy brief (PDF, in Indonesian)", type: "PDF", date: "Nov 2026", href: "/files/sharia-inclusion-policy-brief.pdf" }
+  - { label: "SNLIK 2025 data brief (PDF, in Indonesian)", type: "PDF", date: "Nov 2026", href: "/files/snlik-2025-data-brief.pdf" }
+  - { label: "Open the interactive data project", type: "Link", href: "https://farrelmuktii.github.io/dashboard-snlik/" }
+credits: []
+featured: true
+order: 3
+---
+import PairBars from '../../components/PairBars.astro';
+
+## Context and question
+
+Indonesia's national financial literacy (69.57%) and inclusion (93.61%) indices in SNLIK 2026 have both passed their 2029 targets. That shifts the policy question from "how do we raise the average" to "which segment is falling behind". Sharia finance is the furthest behind: inclusion rose from 9.10% in 2019 to only 13.24% in 2026, about 0.28 points a year since 2022. This brief asks which policy steps would turn knowledge into use, and who needs to take them.
+
+## Approach
+
+I used SNLIK 2019–2026 (OJK, LPS, BPS), the PEPK Roadmap 2023–2027 and published research, structured the causes as a MECE issue tree, compared four policy options, and turned the chosen one into a phased 2027–2029 roadmap. The interactive data project maps literacy and inclusion gaps by financial sector.
+
+SNLIK 2026 surveyed 75,000 respondents in 38 provinces, against 10,800 in 34 provinces in 2024–2025, so I read the time series as direction, not precise change.
+
+## Core chart
+
+<PairBars
+  title="In conventional finance, use runs ahead of knowledge. In sharia finance, it lags far behind"
+  unit="Index, % of adults, SNLIK 2026"
+  description="Sharia finance: literacy 43.1, inclusion 13.2. Conventional finance: literacy 69.6, inclusion 93.5. Sharia literacy is about three times its use; conventional use exceeds literacy."
+  source="OJK, LPS, BPS (2026)."
+  aLabel="Literacy"
+  bLabel="Inclusion"
+  groups={[
+    { label: 'Sharia finance', a: 43.07, b: 13.24 },
+    { label: 'Conventional finance', a: 69.57, b: 93.53 },
+  ]}
+/>
+
+## What it means
+
+Chasing literacy alone will not close the gap. I recommend shifting from more education to more paths to use, in six prioritised steps for 2027–2029, starting with comparable measurement, education that ends with an opened account, and controlled trials of presenting the sharia option where money already flows (payroll, school fees, digital wallets). The expected result is a rise in the use-to-literacy ratio from 30.7% to about 40% by 2029, equal to sharia inclusion of about 17% (an indicative target that needs recalibrating).
+
+## Risks and limitations
+
+- **Survey comparability.** The 2026 coverage change means the small declines (−0.35 points literacy, −0.17 points inclusion) cannot be read as real falls.
+- **Indicative targets.** The 2029 projection is my estimate and depends on trial results.
+- **Independent work.** This is not an official OJK document; I used AI only as a tool and checked every figure against the source.
+
+## What I would change
+
+I would add provincial breakdowns as soon as SNLIK 2026 microdata are available, and test the recommendations with practitioners at sharia banks and fintechs before finalising the roadmap.

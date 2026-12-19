@@ -1,0 +1,51 @@
+---
+/**
+ * Static WACC x terminal growth table (Panduan v2, block 8).
+ * Pass real values via `rows`; until then it renders [X] placeholders.
+ * The interactive slider is planned for v1.5 and must keep this table as fallback.
+ */
+import { tbd } from '../lib/format';
+interface Props {
+  caption: string;
+  waccs?: string[];
+  growths?: string[];
+  rows?: string[][];
+  base?: [number, number];
+  corner?: string;
+}
+const {
+  caption,
+  waccs = ['[W−1]%', '[W]%', '[W+1]%'],
+  growths = ['[g−0.5]%', '[g]%', '[g+0.5]%'],
+  rows,
+  base = [1, 1],
+  corner = 'WACC \\ g',
+} = Astro.props;
+const data = rows ?? waccs.map(() => growths.map(() => '[X]'));
+---
+<div class="table-scroll sens">
+  <table>
+    <caption set:html={tbd(caption)} />
+    <thead>
+      <tr>
+        <th scope="col" set:html={tbd(corner)} />
+        {growths.map((g) => <th scope="col" class="r" set:html={tbd(g)} />)}
+      </tr>
+    </thead>
+    <tbody>
+      {data.map((row, i) => (
+        <tr>
+          <th scope="row" set:html={tbd(waccs[i])} />
+          {row.map((v, j) => (
+            <td class:list={['r', i === base[0] && j === base[1] && 'is-base']} set:html={tbd(v) + (i === base[0] && j === base[1] ? '<span class="visually-hidden"> (base case)</span>' : '')} />
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .sens { margin-block: var(--s-5); }
+  .sens table { max-width: 32rem; }
+  .is-base { font-weight: 700; box-shadow: inset 0 0 0 2px var(--accent); }
+</style>

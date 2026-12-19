@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['Valuation', 'Data & Policy', 'Strategy'];
+const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<BaseLayout title="Work" description="Case studies in equity valuation, public policy data and strategy. Each one has the model and report you can download.">
+  <div class="wrap page-head">
+    <h1>Work</h1>
+    <p class="lede">Each case study starts with the finding, then shows the method, the numbers and the files, so you can check the work yourself.</p>
+  </div>
+
+  <section class="wrap" aria-label="Case studies">
+    <div class="work-filter no-print" role="group" aria-label="Filter by type" hidden data-filter>
+      <div class="chips">
+        <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
+        {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-value={slug(c)}>{c}</button>)}
+      </div>
+      <p class="small muted" role="status" aria-live="polite" data-count>{work.length} case studies</p>
+    </div>
+    <ol class="plist">
+      {work.map((entry) => <ProjectRow entry={entry} headingLevel="h2" />)}
+    </ol>
+    <p class="muted" hidden data-empty>No case studies in this group yet. <button type="button" class="link link-btn" data-all>Show all {work.length}</button></p>
+  </section>
+</BaseLayout>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-filter]');
+  if (panel) {
+    panel.hidden = false;
+    const chips = [...panel.querySelectorAll<HTMLButtonElement>('.chip')];
+    const rows = [...document.querySelectorAll<HTMLElement>('.prow')];
+    const count = panel.querySelector<HTMLElement>('[data-count]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, '-');
+    const apply = (value: string, push = true) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.value === value)));
+      let n = 0;
+      rows.forEach((r) => {
+        const ok = !value || slug(r.dataset.category || '') === value;
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = `${n} ${n === 1 ? 'case study' : 'case studies'}`;
+      empty.hidden = n !== 0;
+      if (push) {
+        const u = new URL(location.href);
+        value ? u.searchParams.set('category', value) : u.searchParams.delete('category');
+        history.replaceState(null, '', u);
+      }
+    };
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.value || '')));
+    document.querySelector('[data-all]')?.addEventListener('click', () => apply(''));
+    const initial = new URLSearchParams(location.search).get('category') || '';
+    if (chips.some((c) => c.dataset.value === initial)) apply(initial, false);
+  }
+</script>
+
+<style>
+  .page-head { padding-block: var(--s-8) var(--s-6); display: grid; gap: var(--s-4); }
+  .work-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-5); }
+  .plist { padding: 0; }
+  :global(.prow[hidden]) { display: none; }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+</style>

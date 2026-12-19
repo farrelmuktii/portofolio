@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/format';
+import CopyEmail from './CopyEmail.astro';
+interface Props { disclaimer?: boolean }
+const { disclaimer = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" id="contact">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__contact">
+      <h2 class="site-footer__title">Get in touch</h2>
+      <p class="muted">{site.availability} Based in {site.city} (WIB, UTC+7).</p>
+      <CopyEmail />
+    </div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <ul>
+        <li><a href={site.linkedin} rel="me noopener">LinkedIn<span class="visually-hidden"> (opens LinkedIn)</span></a></li>
+        <li><a href={site.github} rel="me noopener">GitHub</a></li>
+        <li><a href={url(site.cv.path)} download>CV (PDF)</a></li>
+        <li><a href={url('/resume')}>Resume</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base small muted">
+    <p>© {year} {site.name}. Built with Astro.</p>
+    {disclaimer && <p>For educational purposes. Not investment advice.</p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--s-8);
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    padding-block: var(--s-7);
+  }
+  .site-footer__title { font-size: var(--step-2); margin-bottom: var(--s-2); }
+  .site-footer__contact > p { margin-bottom: var(--s-4); max-width: var(--measure); }
+  .site-footer__links ul { list-style: none; padding: 0; display: grid; gap: var(--s-1); }
+  .site-footer__links a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .site-footer__links a:hover { text-decoration: underline; }
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-4) var(--s-6);
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 40rem) {
+    .site-footer__grid { grid-template-columns: 1fr; }
+  }
+</style>

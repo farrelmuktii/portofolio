@@ -1,0 +1,138 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import KeyNumbers from '../../components/KeyNumbers.astro';
+import FileList from '../../components/FileList.astro';
+import Toc from '../../components/Toc.astro';
+import { tbd, url, formatDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'work'>; next: CollectionEntry<'work'> }
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+
+const words = (entry.body ?? '').split(/\s+/).length + d.tldr.join(' ').split(/\s+/).length;
+const minutes = Math.max(2, Math.round(words / 220));
+const toc = [
+  { id: 'key-numbers', text: 'Key numbers' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  { id: 'files', text: 'Files' },
+  { id: 'credits', text: 'Credits' },
+];
+const strip = (s: string) => s.replace(/[\[\]]/g, '');
+---
+<BaseLayout title={strip(d.shortTitle)} description={d.summary} type="article" disclaimer={d.isValuation}>
+  <article class="cs wrap">
+    <header class="cs__head">
+      <Breadcrumb items={[{ href: '/', label: 'Home' }, { href: '/work', label: 'Work' }, { label: d.shortTitle }]} />
+      <!-- Block 1: title as finding -->
+      <h1 class="cs__title" set:html={tbd(d.title)} />
+
+      <!-- Block 2: TL;DR -->
+      <section class="tldr" aria-labelledby="tldr">
+        <h2 id="tldr" class="tldr__h">In short</h2>
+        <ul>{d.tldr.map((t) => <li set:html={tbd(t)} />)}</ul>
+      </section>
+
+      <!-- Block 3: metadata row -->
+      <dl class="meta">
+        <div><dt>My role</dt><dd set:html={tbd(d.role)} /></div>
+        <div><dt>Context</dt><dd set:html={tbd(d.context)} /></div>
+        <div><dt>Duration</dt><dd set:html={tbd(d.duration)} /></div>
+        <div><dt>Tools</dt><dd set:html={tbd(d.tools.join(', '))} /></div>
+        <div>
+          <dt>Date</dt>
+          <dd>
+            <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+            {d.updated && <span class="muted">, updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="cs__grid">
+      <aside class="cs__toc no-print"><Toc items={toc} minutes={minutes} /></aside>
+      <div class="cs__body">
+        <!-- Block 4: key numbers -->
+        <KeyNumbers items={d.keyNumbers} />
+
+        <!-- Blocks 5–11 -->
+        <div class="prose cs__prose"><Content /></div>
+
+        <!-- Block 12: files -->
+        <section class="cs__section" aria-labelledby="files">
+          <h2 id="files">Files</h2>
+          {d.filesNote ? (
+            <p class="muted" set:html={tbd(d.filesNote)} />
+          ) : (
+            <>
+              <p class="muted">Open the files to check every assumption and formula.</p>
+              <FileList files={d.files} />
+            </>
+          )}
+        </section>
+
+        <!-- Block 13: credits and next -->
+        <section class="cs__section" aria-labelledby="credits">
+          <h2 id="credits">Credits</h2>
+          {d.credits.length ? (
+            <ul class="credits">{d.credits.map((c) => <li><strong set:html={tbd(c.name)} />: <span set:html={tbd(c.role)} /></li>)}</ul>
+          ) : (
+            <p class="muted">Independent project: research, model and writing by me.</p>
+          )}
+        </section>
+
+
+        <nav class="next" aria-label="Next case study">
+          <a href={url(`/work/${next.id}`)}>
+            <span class="small muted">Next case study</span>
+            <span class="next__title"><Fragment set:html={tbd(next.data.shortTitle)} /><span class="arrow" aria-hidden="true">&nbsp;→</span></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .cs__head { padding-block: var(--s-6) var(--s-6); display: grid; gap: var(--s-5); max-width: 52rem; }
+  .cs__title { font-size: var(--step-5); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+  .tldr { border-left: 3px solid var(--accent); padding-left: var(--s-5); }
+  .tldr__h { font-family: var(--font-sans); font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); }
+  .tldr ul { padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--step-1); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); font-size: var(--step--1); }
+  .meta dt { color: var(--ink-muted); }
+  .meta dd { font-weight: 500; }
+
+  .cs__grid { display: grid; grid-template-columns: 12rem minmax(0, var(--measure)); gap: var(--s-7); padding-bottom: var(--s-6); }
+  .cs__body { min-width: 0; display: grid; gap: var(--s-7); align-content: start; }
+  .cs__prose :global(h2:first-child) { margin-top: 0; }
+  .cs__section { display: grid; gap: var(--s-4); }
+  .credits { padding-left: 1.1em; }
+  .disclaimer { color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
+  .next a {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-5);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color var(--dur-hover) ease;
+  }
+  .next a:hover { border-color: var(--accent); }
+  .next__title { font-family: var(--font-serif); font-size: var(--step-2); }
+
+  @media (max-width: 60rem) {
+    .cs__grid { grid-template-columns: 1fr; }
+    .cs__toc { display: none; }
+  }
+</style>
