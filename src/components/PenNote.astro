@@ -1,0 +1,52 @@
+---
+/**
+ * Handwritten margin note in the analyst's pen. On wide screens it sits in the
+ * right margin with an arrow back to the line it comments on; on small screens
+ * it sits under that paragraph. Use it for a judgement call or a doubt, not to
+ * repeat the text. The font is a stand-in until Farrel's handwriting is scanned.
+ */
+import { roughArrow, seedOf } from '../lib/sketch';
+interface Props { tilt?: number; block?: boolean }
+const { tilt = -2, block = false } = Astro.props;
+const text = await Astro.slots.render('default');
+const a = roughArrow(54, 6, 4, 22, seedOf(text), 0.35);
+---
+<span class:list={['pen-note', block && 'pen-note--block']} style={`--tilt:${tilt}deg`}>
+  <svg class="pen-note__arrow" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><path d={a.shaft} /><path d={a.head} /></svg>
+  <span class="visually-hidden">Margin note: </span><span class="pen-note__text" set:html={text} />
+</span>
+<style>
+  .pen-note {
+    display: block;
+    position: relative;
+    margin: 0.4em 0 0.2em;
+    color: var(--pen);
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    line-height: 1.1;
+    font-weight: 500;
+    max-width: 22rem;
+    transform: rotate(var(--tilt));
+    transform-origin: left top;
+  }
+  .pen-note__arrow { display: none; }
+  .pen-note__arrow path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (min-width: 80rem) {
+    .pen-note:not(.pen-note--block) {
+      float: right;
+      clear: right;
+      width: 13.5rem;
+      margin: -0.2em -16.5rem 0.6em 0;
+    }
+    .pen-note:not(.pen-note--block) .pen-note__arrow {
+      display: block;
+      position: absolute;
+      left: -3.6rem;
+      top: 0.1rem;
+      width: 3.2rem;
+      height: 1.6rem;
+      overflow: visible;
+    }
+  }
+</style>

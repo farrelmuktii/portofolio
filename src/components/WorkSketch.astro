@@ -1,0 +1,116 @@
+---
+/**
+ * The one chart that carries each case study, drawn small for the Home page,
+ * with a pen note on top. Numbers come from the case studies' frontmatter and text.
+ */
+import { roughArrow, roughLine, roughEllipse, seedOf } from '../lib/sketch';
+interface Props { kind: 'antam' | 'alamtri' | 'sharia' }
+const { kind } = Astro.props;
+const s = seedOf(kind);
+const f = (n: number) => n.toFixed(1);
+
+// Antam: profit per gram, Rp '000. 2025 split into lasting margin (mid 106) and price effect (mid 62).
+const A = { w: 360, h: 230, base: 196, k: 1.0 };
+const aBar = (v: number) => v * A.k;
+// Alamtri: value per share, Rp.
+const P = { w: 360, h: 230, x0: 24, x1: 336, min: 2000, max: 7500 };
+const px = (v: number) => P.x0 + ((v - P.min) / (P.max - P.min)) * (P.x1 - P.x0);
+// Sharia vs conventional, %.
+const S = { w: 360, h: 230, base: 196, k: 1.75 };
+const sBar = (v: number) => v * S.k;
+
+const arrowA = roughArrow(250, 40, 205, 92, s, 0.3);
+const arrowP = roughArrow(px(2440) + 124, 62, px(2440) + 94, 92, s + 3, -0.3);
+const ringS = roughEllipse(98, 92, s + 5, 0.05);
+---
+{kind === 'antam' && (
+  <svg class="ws" viewBox={`0 0 ${A.w} ${A.h}`} role="img" aria-labelledby="ws-antam">
+    <title id="ws-antam">Antam's gold profit per gram: Rp82,000 in 2024 and Rp168,000 in 2025. About Rp106,000 of 2025 is lasting margin and about Rp62,000 is a gold price effect.</title>
+    <defs>
+      <pattern id="hatch-a" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="5" class="ws__hatch" />
+      </pattern>
+    </defs>
+    <line x1="20" x2="340" y1={A.base} y2={A.base} class="ws__axis" />
+    <rect x="60" width="64" y={A.base - aBar(82)} height={aBar(82)} class="ws__bar ws__bar--muted" />
+    <rect x="170" width="64" y={A.base - aBar(106)} height={aBar(106)} class="ws__bar" />
+    <rect x="170" width="64" y={A.base - aBar(168)} height={aBar(62)} fill="url(#hatch-a)" class="ws__bar--hatch" />
+    <text x="92" y={A.base + 18} class="ws__tick">2024</text>
+    <text x="202" y={A.base + 18} class="ws__tick">2025</text>
+    <text x="92" y={A.base - aBar(82) - 8} class="ws__val">82</text>
+    <text x="202" y={A.base - aBar(168) - 8} class="ws__val">168</text>
+    <text x="246" y={A.base - aBar(106) / 2 + 4} class="ws__key">kept: ~106</text>
+    <g class="ws__pen"><path d={arrowA.shaft} /><path d={arrowA.head} /></g>
+    <text x="252" y="30" class="ws__hand">≈ a third is just</text>
+    <text x="252" y="50" class="ws__hand">the gold price</text>
+    <text x="20" y="16" class="ws__unit">Profit per gram, Rp '000</text>
+  </svg>
+)}
+
+{kind === 'alamtri' && (
+  <svg class="ws" viewBox={`0 0 ${P.w} ${P.h}`} role="img" aria-labelledby="ws-adro">
+    <title id="ws-adro">Alamtri value per share: bear case Rp2,552, base case Rp4,710, bull case Rp7,064, against a market price of Rp2,440 on 28 October 2026.</title>
+    <text x="20" y="16" class="ws__unit">Value per share, Rp</text>
+    <line x1={px(2552)} x2={px(7064)} y1="150" y2="150" class="ws__range" />
+    {[[2552, 'bear'], [4710, 'base'], [7064, 'bull']].map(([v, l]) => (
+      <g transform={`translate(${f(px(v as number))} 150)`}>
+        <circle r={l === 'base' ? 8 : 5} class:list={['ws__pt', l === 'base' && 'is-base']} />
+        <text y="28" class="ws__tick">{l}</text>
+        <text y="46" class="ws__val ws__val--sm">{(v as number).toLocaleString('en-US')}</text>
+      </g>
+    ))}
+    <path d={roughLine(px(2440), 104, px(2440), 138, s + 9, 0.02)} class="ws__market" />
+    <text x={px(2440) - 4} y="98" class="ws__key">market 2,440</text>
+    <g class="ws__pen"><path d={arrowP.shaft} /><path d={arrowP.head} /></g>
+    <text x={px(2440) + 128} y="50" class="ws__hand">the market prices it</text>
+    <text x={px(2440) + 128} y="70" class="ws__hand">below my bear case</text>
+  </svg>
+)}
+
+{kind === 'sharia' && (
+  <svg class="ws" viewBox={`0 0 ${S.w} ${S.h}`} role="img" aria-labelledby="ws-sharia">
+    <title id="ws-sharia">SNLIK 2026: sharia finance literacy 43.07% against use 13.24%. Conventional finance literacy 69.57% against use 93.53%.</title>
+    <text x="20" y="16" class="ws__unit">SNLIK 2026, % of adults</text>
+    <line x1="20" x2="340" y1={S.base} y2={S.base} class="ws__axis" />
+    {[
+      { x: 56, v: 43.07, cls: 'ws__bar--sea', l: 'know' },
+      { x: 96, v: 13.24, cls: '', l: 'use' },
+      { x: 256, v: 69.57, cls: 'ws__bar--sea ws__bar--muted', l: 'know' },
+      { x: 296, v: 93.53, cls: 'ws__bar--muted', l: 'use' },
+    ].map((b) => (
+      <g>
+        <rect x={b.x} width="34" y={f(S.base - sBar(b.v))} height={f(sBar(b.v))} class={`ws__bar ${b.cls}`} />
+        <text x={b.x + 17} y={f(S.base - sBar(b.v) - 6)} class="ws__val ws__val--sm">{Math.round(b.v)}</text>
+        <text x={b.x + 17} y={S.base + 15} class="ws__tick ws__tick--sm">{b.l}</text>
+      </g>
+    ))}
+    <text x="93" y={S.base + 31} class="ws__tick">sharia</text>
+    <text x="293" y={S.base + 31} class="ws__tick">conventional</text>
+    <path d={ringS} transform={`translate(43 ${S.base - 96})`} class="ws__ring" />
+    <text x="146" y="62" class="ws__hand">30-point gap:</text>
+    <text x="146" y="82" class="ws__hand">people know it,</text>
+    <text x="146" y="102" class="ws__hand">they don't use it</text>
+  </svg>
+)}
+
+<style>
+  .ws { width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+  .ws__axis { stroke: var(--ink); stroke-width: 1; }
+  .ws__bar { fill: var(--accent); }
+  .ws__bar--sea { fill: var(--sea); }
+  .ws__bar--muted { opacity: 0.35; }
+  .ws__hatch { stroke: var(--pen); stroke-width: 1.6; }
+  .ws__bar--hatch { stroke: var(--pen); stroke-width: 1; }
+  .ws__tick { font-size: 12px; fill: var(--ink-muted); text-anchor: middle; }
+  .ws__tick--sm { font-size: 11px; }
+  .ws__val { font: 600 15px var(--font-sans); fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .ws__val--sm { font-size: 12px; }
+  .ws__key { font-size: 12px; fill: var(--ink-muted); }
+  .ws__unit { font-size: 11px; fill: var(--ink-muted); }
+  .ws__range { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0.4; }
+  .ws__pt { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+  .ws__pt.is-base { fill: var(--accent); }
+  .ws__market { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .ws__ring, .ws__pen path { fill: none; stroke: var(--pen); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ws__hand { font-family: var(--font-hand); font-size: 19px; font-weight: 500; fill: var(--pen); }
+</style>

@@ -15,7 +15,7 @@ duration: "2026"
 tools: ["Excel", "Public filings"]
 date: 2026-11-17
 keyNumbers:
-  - { label: "Gold business value, base case", value: "Rp23.0T", note: "Range Rp14.5–35.6T across three scenarios" }
+  - { label: "Gold business value, base case", value: "Rp23.0T", note: "Range Rp14.5–35.6T across three scenarios", pen: "the number I'd defend" }
   - { label: "Lasting margin per gram, 2025", value: "Rp106k", note: "Out of Rp168k reported; midpoint of my estimate" }
   - { label: "Share of 2025 profit per gram from price gains", value: "24–49%", note: "Gold price rose 65% in 2025" }
   - { label: "WACC / terminal growth", value: "14.5% / 3.5%", note: "WACC = the average cost of the company's funding" }
@@ -31,12 +31,13 @@ isValuation: true
 import FootballField from '../../components/FootballField.astro';
 import SensitivityTable from '../../components/SensitivityTable.astro';
 import Sidenote from '../../components/Sidenote.astro';
+import PenNote from '../../components/PenNote.astro';
 
 ## Context and question
 
 Antam buys almost all the gold it sells. Its own mine produced 0.74 tonnes of the 37.4 tonnes sold in 2025; the rest came from Freeport, private miners, customer buybacks and imports. So the gold business depends on two things: how many grams it sells, and how much it earns on each gram.
 
-In 2025, operating profit from gold rose 74% to Rp6.28 trillion while volume fell 15%. Profit per gram doubled, from Rp82,000 to Rp168,000. The financial statements do not explain why. This note asks how much of that jump will last, and what the business is worth if it does not.
+In 2025, operating profit from gold rose 74% to Rp6.28 trillion while volume fell 15%. Profit per gram doubled, from Rp82,000 to Rp168,000. The financial statements do not explain why. This note asks how much of that jump will last, and what the business is worth if it does not.<PenNote tilt={-3}>The statements don't split this out. So I backed it out from inventory days.</PenNote>
 
 ## Approach
 
@@ -53,7 +54,7 @@ I then valued the gold segment with a five-year DCF (2027–2031) on that lastin
 | WACC | 14.5% | Cost of equity 15.4%, debt 10% of funding |
 | Long-term growth (g) | 3.5% | Below the 10-year government bond yield of 7.7% |
 
-## Core chart
+## Four methods, one answer
 
 <FootballField
   title="Four ways of valuing the gold business meet around Rp23 trillion"
@@ -73,7 +74,7 @@ I then valued the gold segment with a five-year DCF (2027–2031) on that lastin
 
 ## Sensitivity
 
-The value is far more sensitive to volume and margin than to the discount rate: moving WACC and growth only spans Rp18.8–30.1 trillion. The table shows the enterprise value of the gold business for volume (rows) and profit per gram (columns). The base case is outlined; Rp168,000 is the profit per gram reported for 2025.
+The value is far more sensitive to volume and margin than to the discount rate: moving WACC and growth only spans Rp18.8–30.1 trillion.<PenNote tilt={2}>WACC matters less than I expected. Volume and margin do the work.</PenNote> The table shows the enterprise value of the gold business for volume (rows) and profit per gram (columns). The base case is outlined; Rp168,000 is the profit per gram reported for 2025.
 
 <SensitivityTable
   caption="Gold business value (Rp trillion) by volume and profit per gram (Rp '000)"
@@ -100,7 +101,7 @@ I suggest three steps: add about 4 tonnes a year of domestic supply (worth about
 
 - **Freeport supply.** The 2026 target is 26 tonnes, but only 9 tonnes were bought by August. Low-case volume gives Rp14.5 trillion.
 - **The price effect is an estimate.** No public data separates inventory gains from margin. Hedging, cost allocation or uneven price rises could change it.
-- **How to prove me wrong:** if 2026 gold profit stays above Rp150,000 per gram while prices rise far more slowly than 65%, my hypothesis is wrong and the base case is too low.
+- **How to prove me wrong:** if 2026 gold profit stays above Rp150,000 per gram while prices rise far more slowly than 65%, my hypothesis is wrong and the base case is too low.<PenNote tilt={-2}>The first number I'll check when 2026 results land.</PenNote>
 - **One peer only**, and 2026 figures are unaudited nine-month data.
 
 ## What I would change

@@ -9,21 +9,21 @@ const year = new Date().getFullYear();
 <footer class="site-footer" id="contact">
   <div class="wrap site-footer__grid">
     <div class="site-footer__contact">
-      <h2 class="site-footer__title">Get in touch</h2>
-      <p class="muted">{site.availability} Based in {site.city} (WIB, UTC+7).</p>
-      <CopyEmail />
+      <h2 class="site-footer__title">If you are hiring in investment, energy or mining finance, I would like to hear from you.</h2>
+      <p class="muted">Email is the fastest way to reach me. I usually reply within 2 working days. {site.availability} Based in {site.city} (WIB, UTC+7).</p>
+      <CopyEmail size="lg" />
+      <p class="site-footer__sign" aria-hidden="true">Farrel</p>
     </div>
     <nav class="site-footer__links" aria-label="Footer">
       <ul>
         <li><a href={site.linkedin} rel="me noopener">LinkedIn<span class="visually-hidden"> (opens LinkedIn)</span></a></li>
         <li><a href={site.github} rel="me noopener">GitHub</a></li>
         <li><a href={url(site.cv.path)} download>CV (PDF)</a></li>
-        <li><a href={url('/resume')}>Resume</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap site-footer__base small muted">
-    <p>© {year} {site.name}. Built with Astro.</p>
+    <p>© {year} {site.name}. Set in Newsreader and Public Sans; map from BAKOSURTANAL base data.</p>
     {disclaimer && <p>For educational purposes. Not investment advice.</p>}
   </div>
 </footer>
@@ -34,13 +34,15 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--rule);
     background: var(--surface);
   }
+  .site-footer__links { align-self: end; }
   .site-footer__grid {
     display: grid;
     gap: var(--s-6);
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    padding-block: var(--s-7);
+    padding-block: clamp(var(--s-7), 7vw, var(--s-9)) var(--s-7);
   }
-  .site-footer__title { font-size: var(--step-2); margin-bottom: var(--s-2); }
+  .site-footer__title { font-size: var(--step-4); font-weight: 400; letter-spacing: -0.02em; max-width: 22ch; margin-bottom: var(--s-4); }
+  .site-footer__sign { font-family: var(--font-hand); font-size: 2rem; color: var(--pen); margin-top: var(--s-5); transform: rotate(-4deg); transform-origin: left; width: max-content; }
   .site-footer__contact > p { margin-bottom: var(--s-4); max-width: var(--measure); }
   .site-footer__links ul { list-style: none; padding: 0; display: grid; gap: var(--s-1); }
   .site-footer__links a {

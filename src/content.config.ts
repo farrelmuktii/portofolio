@@ -25,7 +25,7 @@ const work = defineCollection({
     updated: z.coerce.date().optional(),
     /** Block 4: 3 to 5 key-number tiles. */
     keyNumbers: z
-      .array(z.object({ label: z.string(), value: z.string(), note: z.string().optional() }))
+      .array(z.object({ label: z.string(), value: z.string(), note: z.string().optional(), pen: z.string().optional() }))
       .min(3)
       .max(5),
     /** Block 12: files with type, size and date. */

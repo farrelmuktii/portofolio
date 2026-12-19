@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/public-sans';
+import '@fontsource-variable/caveat';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -52,7 +53,7 @@ const personLd = {
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
-    <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f3f2ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#13171c" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={type} />
@@ -71,6 +72,7 @@ const personLd = {
     <script is:inline>
       (function () {
         var d = document.documentElement;
+        d.classList.add('js');
         try {
           var t = localStorage.getItem('theme');
           if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -93,5 +95,19 @@ const personLd = {
       <slot />
     </main>
     <Footer disclaimer={disclaimer} />
+    <script>
+      // Pen marks draw in once, when they first scroll into view.
+      const marks = document.querySelectorAll('.pen-mark');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        marks.forEach((m) => io.observe(m));
+      } else {
+        marks.forEach((m) => m.classList.add('is-drawn'));
+      }
+    </script>
   </body>
 </html>

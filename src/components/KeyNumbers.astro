@@ -1,6 +1,7 @@
 ---
 import { tbd } from '../lib/format';
-interface Props { items: { label: string; value: string; note?: string }[]; heading?: string }
+import Circled from './Circled.astro';
+interface Props { items: { label: string; value: string; note?: string; pen?: string }[]; heading?: string }
 const { items, heading = 'Key numbers' } = Astro.props;
 ---
 <section class="tiles" aria-labelledby="key-numbers">
@@ -9,8 +10,13 @@ const { items, heading = 'Key numbers' } = Astro.props;
     {items.map((it) => (
       <div class="tile">
         <dt class="tile__label">{it.label}</dt>
-        <dd class="tile__value" set:html={tbd(it.value)} />
+        {it.pen ? (
+          <dd class="tile__value"><Circled seed={it.value}><Fragment set:html={tbd(it.value)} /></Circled></dd>
+        ) : (
+          <dd class="tile__value" set:html={tbd(it.value)} />
+        )}
         {it.note && <dd class="tile__note" set:html={tbd(it.note)} />}
+        {it.pen && <dd class="tile__pen"><span class="visually-hidden">Margin note: </span>{it.pen}</dd>}
       </div>
     ))}
   </dl>
@@ -25,5 +31,6 @@ const { items, heading = 'Key numbers' } = Astro.props;
   .tile { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--rule); }
   .tile__label { font-size: var(--step--1); color: var(--ink-muted); }
   .tile__value { font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.2; margin-top: var(--s-1); }
+  .tile__pen { font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.05; color: var(--pen); margin-top: var(--s-2); transform: rotate(-2deg); transform-origin: left; }
   .tile__note { font-size: var(--step--1); color: var(--ink-muted); margin-top: var(--s-1); }
 </style>

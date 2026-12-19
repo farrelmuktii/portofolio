@@ -69,3 +69,24 @@ Left aligned throughout. Lists of work and awards are ruled editorial indexes, n
 - Rejected the "big number + gradient" hero: numbers live as cited notes beside the claim.
 - Rejected SaaS card grids: work and awards are ruled indexes; only files and "next" use bordered boxes.
 - Numbered markers are used only where the content is genuinely a sequence of references (evidence notes, regions 1–7).
+
+## Redesign, December 2026: "route and working copy"
+
+Farrel judged the first build flat and generated-looking. Two ideas replace the evidence sidebar as the site's signature (analysis: project file `analisis-benchmark/`).
+
+- **A. The route (Home hero).** Indonesia drawn as an ink line (`RouteMap.astro`), a dotted sea-blue route from Depok out to the regions where Farrel taught, and field photos pinned as polaroids. Under 48rem the photos become a swipeable strip. The route draws once on load (1.6 s, the page's one orchestrated moment); reduced motion shows it drawn.
+- **B. The working copy (case studies and Home work cards).** Each case study body is a printed sheet with a wide right margin. Pen notes (`PenNote.astro`) and pen circles or underlines (`Circled.astro`, `lib/sketch.ts`) mark the judgement calls. Home shows each piece of work by its one carrying chart (`WorkSketch.astro`) with a pen note.
+
+### Pen layer
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--pen` | `#b2361f` (5.4:1 on paper) | `#ff9d85` (8.9:1) | Annotation only: notes, circles, the signature. Never buttons or links. |
+| `--sea` | `#1d5f73` (6.4:1) | `#86c6d6` (9.5:1) | From the Raja Ampat and Banda Neira photos. The route and one data highlight per chart. |
+| `--font-hand` | Caveat | | **Stand-in** for Farrel's scanned handwriting. Replace with SVG traces of his own notes when he sends them. |
+
+This bends "one accent colour": forest green stays the only interactive colour; pen and sea carry meaning (a judgement, a place), not decoration.
+
+Other changes: paper is a touch warmer (`#f3f2ec`) with a faint grain; Home headline uses a display step (`--step-6`, up to 100 px); sections differ in shape (sheets, a full-bleed band, a dense ledger) instead of sharing one frame; the separate Home contact block merged into the footer.
+
+Pen-note text is drafted from each case study's own findings. Farrel should rewrite them in his words before launch.

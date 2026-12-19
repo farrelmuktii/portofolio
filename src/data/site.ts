@@ -7,7 +7,7 @@ export const site = {
   name: 'Farrel Mukti Attallah',
   shortName: 'Farrel',
   /** Hero headline (Panduan v2, 6.1). */
-  headline: 'I turn financial and public data into decisions people can act on.',
+  headline: 'From a spreadsheet in Depok to a classroom in Raja Ampat.',
   /** One-line description for SEO and social cards. */
   description:
     'Farrel Mukti Attallah is a finance student at Universitas Indonesia who values companies, writes policy briefs on financial inclusion, and has taught 800+ students in 7 regions of Indonesia.',
@@ -42,6 +42,14 @@ export const evidence = [
   { value: '30 pts', label: 'gap between sharia finance literacy and use, in my policy brief', href: '/work/sharia-inclusion-brief' },
   { value: '800+', label: 'students taught as a volunteer, across 7 regions of Indonesia', href: '/impact' },
   { value: '33', label: 'competitions entered from 2023 to 2025, 15 of them first places', href: '/awards' },
+];
+
+/** Home "ledger" under the hero map: each credential links to where it can be checked. */
+export const credentials = [
+  { value: '2', label: 'company valuations, each with a model or summary you can open', href: '/work?category=valuation' },
+  { value: 'OIKN', label: 'funding and investment intern at the capital-city authority, 2026', href: '/work/oikn-memorandum' },
+  { value: '15 of 33', label: 'competitions won outright, 2023 to 2025', href: '/awards' },
+  { value: 'Top 3', label: 'Most Inspiring Student of ~3,500 at FEB UI, 2025', href: '/awards' },
 ];
 
 export const howIWork =

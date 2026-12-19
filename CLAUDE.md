@@ -45,7 +45,7 @@ Main nav (5 items + CV button): Work, Impact, Awards, About, Resume, [Download C
 | Library, Notes | `/library`, `/notes` | Optional | Not yet. Launch Notes only if writing every 1–2 months |
 
 ### Home order
-1 Hero (name, positioning, status, "See case studies" + "Download CV (PDF)") → 2 Evidence strip (3–4 linked numbers) → 3 Selected work (Antam gold, Alamtri/ADRO, sharia inclusion brief) → 4 Impact snippet (mini map) → 5 Top 3 awards → 6 How I work (2–3 calm sentences) → 7 Close and contact.
+1 Hero (headline, intro, "See case studies" + "Download CV (PDF)", route map with polaroids; see design brief "Redesign, December 2026") → 2 Credentials ledger (4 linked items, `credentials` in site.ts) → 3 Selected work as sheets, each with its carrying chart (`WorkSketch.astro`) → 4 How I work (full-bleed band) → 5 Top awards (dense ledger) → contact lives in the footer.
 
 ### Case study template (13 blocks)
 Blocks 1–4 serve the recruiter; 5–13 serve the analyst.

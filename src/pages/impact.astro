@@ -2,17 +2,19 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ImpactMap from '../components/ImpactMap.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import map from '../data/indonesia-map.json';
 import { tbd, url } from '../lib/format';
 
 const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.id })).sort((a, b) => a.order - b.order);
+// A region is "full" once it has a photo or a confirmed description; the rest stay compact until Farrel fills them in.
+const isFull = (r: (typeof regions)[number]) => Boolean(r.photo) || !r.did.includes('[');
+const tilts = [-2, 1.5, -1, 2, -1.5, 1, -2];
 ---
 <BaseLayout title="Leadership and impact" description="Teaching and programme leadership in 7 regions of Indonesia: what I did in each region, who it reached and what changed.">
   <div class="wrap page-head">
     <h1>Leadership and impact</h1>
     <p class="lede">As a volunteer, I have taught more than 800 students in 7 regions of Indonesia. Select a number on the map, or read the list below, to see what I did in each place.</p>
-    <p class="quote">“Listen first, then plan with the people who live there.” That is what the road taught me.</p>
+    <p class="quote"><span class="visually-hidden">Handwritten: </span>Listen first, then plan with the people who live there. That is what the road taught me.</p>
     <dl class="agg">
       <div><dt>Regions</dt><dd class="num">7</dd></div>
       <div><dt>Students taught</dt><dd class="num">800+</dd></div>
@@ -29,7 +31,7 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
     <h2 id="regions-title">The 7 regions</h2>
     <ol class="regions__list">
       {regions.map((r) => (
-        <li id={r.id} class="region" tabindex="-1">
+        <li id={r.id} class:list={['region', !isFull(r) && 'region--compact']} tabindex="-1" style={`--tilt:${tilts[r.order - 1] ?? 0}deg`}>
           <div class="region__text">
             <p class="region__n num" aria-hidden="true">{r.order}</p>
             <h3><Fragment set:html={tbd(r.name)} />, <Fragment set:html={tbd(r.province)} /></h3>
@@ -43,10 +45,14 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
           {r.photo ? (
             <figure class="region__photo">
               <img src={url(r.photo)} alt={r.photoAlt ?? ''} width="480" height="360" loading="lazy" decoding="async" />
+              <figcaption aria-hidden="true">{r.name.replace(/[\[\]]/g, '')}{r.dates && `, ${r.dates.split(' – ')[0]}`}</figcaption>
             </figure>
-          ) : (
-            <PhotoPlaceholder label={`[Photo from ${r.name}]`} ratio="4 / 3" class="region__photo" />
-          )}
+          ) : isFull(r) ? (
+            <figure class="region__photo region__photo--empty">
+              <div class="region__blank" aria-hidden="true"></div>
+              <figcaption set:html={tbd(`[Photo from ${r.name}]`)} />
+            </figure>
+          ) : null}
         </li>
       ))}
     </ol>
@@ -83,9 +89,13 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
     outline: none;
   }
   .region:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: var(--s-5); }
-  .region__photo { margin: 0; }
-  .region__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
-  .quote { font-family: var(--font-serif); font-size: var(--step-1); max-width: var(--measure); }
+  .region__photo { margin: 0; justify-self: center; width: min(100%, 19rem); padding: 0.75rem 0.75rem 0; background: var(--surface); box-shadow: var(--shadow-photo); transform: rotate(var(--tilt)); }
+  .region__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .region__photo figcaption { font-family: var(--font-hand); font-size: 1.25rem; text-align: center; padding: 0.4rem 0 0.6rem; }
+  .region__blank { aspect-ratio: 4 / 3; border: 1.5px dashed var(--rule-strong); }
+  .region--compact { grid-template-columns: 1fr; padding-block: var(--s-4); }
+  .region--compact .region__facts { gap: var(--s-1); }
+  .quote { font-family: var(--font-hand); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; color: var(--pen); max-width: 30rem; transform: rotate(-1.5deg); transform-origin: left; }
   .region__text { display: grid; gap: var(--s-3); align-content: start; }
   .region__n { font-size: var(--step--1); font-weight: 700; color: var(--accent); }
   .region__meta { color: var(--ink-muted); }
