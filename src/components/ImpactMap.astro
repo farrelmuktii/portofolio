@@ -46,12 +46,12 @@ const highlighted = new Set(placed.map((r) => r.province.toLowerCase()));
   .imap { margin: 0; }
   .imap svg { width: 100%; height: auto; overflow: visible; }
   .imap__land path {
-    fill: color-mix(in oklab, var(--ink) 11%, var(--paper));
-    stroke: var(--paper);
-    stroke-width: 0.8;
+    fill: var(--paper-deep);
+    stroke: color-mix(in oklab, var(--ink) 55%, var(--paper));
+    stroke-width: 0.6;
     stroke-linejoin: round;
   }
-  .imap__land path.is-on { fill: color-mix(in oklab, var(--accent) 30%, var(--paper)); }
+  .imap__land path.is-on { fill: color-mix(in oklab, var(--sea) 22%, var(--paper)); }
   .imap__halo { fill: var(--accent); opacity: 0.16; }
   .imap__dot { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
   .imap__mark text {

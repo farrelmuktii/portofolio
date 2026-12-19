@@ -1,0 +1,224 @@
+---
+/**
+ * Home hero map, "Rute Tujuh Pulau": Indonesia drawn as an ink line, with a
+ * pen route from Depok (base) out to the regions where Farrel taught.
+ * Field photos sit on the map as polaroids on wide screens and become a
+ * swipeable strip on small screens. Province shapes: src/data/indonesia-map.json.
+ */
+import map from '../data/indonesia-map.json';
+import { routePath, roughArrow, seedOf } from '../lib/sketch';
+import { url } from '../lib/format';
+
+interface Stop {
+  id: string;
+  name: string;
+  lon: number;
+  lat: number;
+  /** Small handwritten label beside the dot. */
+  label?: string;
+  /** Label side, relative to the dot. */
+  side?: 'n' | 's' | 'e' | 'w';
+  photo?: { src: string; alt: string; caption: string; tilt: number; at: [number, number] };
+  base?: boolean;
+}
+
+const stops: Stop[] = [
+  {
+    id: 'depok', name: 'Depok', lon: 106.82, lat: -6.4, base: true, side: 'w',
+    photo: { src: '/images/speaking.webp', alt: 'Farrel speaking with a microphone in front of a presentation slide', caption: 'me · based in Depok', tilt: -4, at: [128, 318] },
+  },
+  { id: 'sukabumi', name: 'Sukabumi', lon: 106.93, lat: -6.92, label: 'Sukabumi', side: 'w' },
+  { id: 'bali', name: 'Bali', lon: 115.19, lat: -8.41, label: 'Bali', side: 's' },
+  { id: 'lombok', name: 'Lombok', lon: 116.3, lat: -8.6, label: 'Lombok', side: 'n' },
+  {
+    id: 'wae-rebo', name: 'Wae Rebo', lon: 120.28, lat: -8.77, side: 's',
+    photo: { src: '/images/wae-rebo-ntt.webp', alt: 'Farrel with three Wae Rebo residents in front of a traditional cone-shaped house', caption: 'Wae Rebo, Flores', tilt: 3, at: [650, 392] },
+  },
+  {
+    id: 'banda-neira', name: 'Banda Neira', lon: 129.9, lat: -4.52, side: 'e',
+    photo: { src: '/images/banda-neira-maluku.webp', alt: "Farrel sitting on a tree root by the sea, with Banda Neira's volcano behind him", caption: 'Banda Neira, Maluku', tilt: -2.5, at: [688, 48] },
+  },
+  {
+    id: 'raja-ampat', name: 'Raja Ampat', lon: 130.6, lat: -0.45, side: 'n',
+    photo: { src: '/images/raja-ampat-papua.webp', alt: 'Farrel standing at a viewpoint above the islands of Raja Ampat', caption: 'Raja Ampat · ~80 kids', tilt: 4, at: [890, 34] },
+  },
+];
+
+const [lon0, lon1, , lat1] = map.bounds;
+const [, , W, H] = map.viewBox.split(' ').map(Number);
+const sx = W / (lon1 - lon0);
+const xy = (s: Stop): [number, number] => [(s.lon - lon0) * sx, (lat1 - s.lat) * sx];
+const pts = stops.map(xy);
+const route = routePath(pts, 7);
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+
+// Pen note pointing at Depok.
+const [bx, by] = pts[0];
+const noteArrow = roughArrow(bx + 30, by + 80, bx + 6, by + 14, seedOf('depok'), 0.3);
+const leaders = stops.filter((s) => s.photo).map((s) => ({ from: xy(s), to: s.photo!.at }));
+---
+<figure class="route" aria-labelledby="route-cap">
+  <div class="route__stage">
+    <svg class="route__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="route-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+          <path class="route__reveal" d={route} pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+        </mask>
+      </defs>
+      <g class="route__land">
+        {map.provinces.map((p) => <path d={p.d} />)}
+      </g>
+      <g class="route__leaders">
+        {leaders.map((l) => <line x1={l.from[0].toFixed(1)} y1={l.from[1].toFixed(1)} x2={l.to[0]} y2={l.to[1]} />)}
+      </g>
+      <path class="route__line" d={route} mask="url(#route-reveal)" />
+      <g class="route__pen">
+        <path d={noteArrow.shaft} />
+        <path d={noteArrow.head} />
+      </g>
+      {stops.map((s, i) => {
+        const [x, y] = pts[i];
+        return (
+          <g class:list={['route__stop', s.base && 'is-base']} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} style={`--i:${i}`}>
+            {s.base && <circle r="11" class="route__ring" />}
+            <circle r={s.base ? 5 : 4} class="route__dot" />
+          </g>
+        );
+      })}
+    </svg>
+
+    <!-- HTML overlay so text stays crisp, selectable and scales with the page -->
+    <p class="route__note" style={`--x:${pct(bx + 18, W)};--y:${pct(by + 82, H)}`}>base: FEB UI, where the spreadsheets happen</p>
+    {stops.filter((s) => s.label).map((s) => {
+      const [x, y] = xy(s);
+      return <span class={`route__label route__label--${s.side}`} style={`--x:${pct(x, W)};--y:${pct(y, H)}`}>{s.label}</span>;
+    })}
+
+    <ul class="route__photos" aria-label="Field photos">
+      {stops.filter((s) => s.photo).map((s, i) => {
+        const p = s.photo!;
+        return (
+          <li class="polaroid" style={`--x:${pct(p.at[0], W)};--y:${pct(p.at[1], H)};--tilt:${p.tilt}deg;--i:${i}`}>
+            <a href={url(s.base ? '/about' : `/impact#${s.id}`)}>
+              <img src={url(p.src)} alt={p.alt} width="220" height="180" loading="eager" decoding="async" />
+              <span class="polaroid__cap">{p.caption}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+  <figcaption id="route-cap" class="route__cap small muted">
+    From Depok to the six other places I have taught or led education teams. Bali, Lombok and Sukabumi photos are still to come.
+    <a class="link" href={url('/impact')}>See all 7 regions<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
+  </figcaption>
+</figure>
+
+<style>
+  .route { margin: 0; }
+  .route__stage { position: relative; }
+  @media (min-width: 48rem) { .route__stage { margin-bottom: 10%; } }
+  .route__leaders line { stroke: color-mix(in oklab, var(--ink) 40%, transparent); stroke-width: 0.8; stroke-dasharray: 2 3; }
+  .route__svg { width: 100%; height: auto; overflow: visible; }
+
+  .route__land path {
+    fill: var(--paper-deep);
+    stroke: color-mix(in oklab, var(--ink) 55%, var(--paper));
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .route__line {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 2;
+    stroke-dasharray: 1 6;
+    stroke-linecap: round;
+  }
+  .route__reveal { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .route__dot { fill: var(--sea); stroke: var(--surface); stroke-width: 1.5; }
+  .route__ring { fill: none; stroke: var(--pen); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+  .route__pen path { fill: none; stroke: var(--pen); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .route__note, .route__label {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-family: var(--font-hand);
+    line-height: 1.05;
+    pointer-events: none;
+  }
+  .route__note {
+    width: 11rem;
+    color: var(--pen);
+    font-size: clamp(1rem, 0.6rem + 0.8vw, 1.35rem);
+    transform: rotate(-3deg);
+  }
+  .route__label { color: var(--ink-muted); font-size: clamp(0.95rem, 0.7rem + 0.5vw, 1.2rem); white-space: nowrap; }
+  .route__label--s { transform: translate(-50%, 35%); }
+  .route__label--n { transform: translate(-50%, -135%); }
+  .route__label--e { transform: translate(0.7em, -50%); }
+  .route__label--w { transform: translate(calc(-100% - 0.7em), -20%); }
+
+  .route__photos { list-style: none; padding: 0; }
+  .polaroid a {
+    display: block;
+    width: 100%;
+    padding: 6% 6% 0;
+    background: var(--surface);
+    box-shadow: var(--shadow-photo);
+    text-decoration: none;
+    color: var(--ink);
+    transform: rotate(var(--tilt));
+    transition: transform var(--dur-move) var(--ease-out), box-shadow var(--dur-move) var(--ease-out);
+  }
+  .polaroid img { width: 100%; aspect-ratio: 11 / 9; object-fit: cover; }
+  .polaroid__cap {
+    display: block;
+    padding: 0.35em 0 0.45em;
+    font-family: var(--font-hand);
+    font-size: clamp(0.95rem, 0.6rem + 0.6vw, 1.2rem);
+    line-height: 1.1;
+    text-align: center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .polaroid a:hover { transform: rotate(0deg) translateY(-3px); }
+  }
+  .polaroid a:focus-visible { outline-offset: 4px; }
+
+  /* Wide screens: photos pinned to their place on the map */
+  @media (min-width: 48rem) {
+    .polaroid {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: clamp(7.5rem, 4rem + 8vw, 11.5rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+  /* Small screens: a swipeable strip under the map */
+  @media (max-width: 47.99rem) {
+    .route__note, .route__pen, .route__leaders, .route__label { display: none; }
+    .route__photos {
+      display: flex;
+      gap: var(--s-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: var(--s-4) var(--gutter) var(--s-5);
+      margin-inline: calc(-1 * var(--gutter));
+      scroll-padding-inline: var(--gutter);
+    }
+    .polaroid { flex: 0 0 9.5rem; scroll-snap-align: start; }
+  }
+
+  .route__cap { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: baseline; }
+
+  /* One orchestrated load moment: the pen draws the route, then photos land. */
+  @media (prefers-reduced-motion: no-preference) {
+    .route__reveal { animation: draw 1600ms var(--ease-in-out) 250ms both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    .route__stop { animation: pop 300ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 210ms); transform-box: fill-box; }
+    @keyframes pop { from { opacity: 0; } }
+    .polaroid { animation: land 520ms var(--ease-out) both; animation-delay: calc(700ms + var(--i) * 260ms); }
+    @keyframes land { from { opacity: 0; translate: 0 10px; } }
+  }
+</style>

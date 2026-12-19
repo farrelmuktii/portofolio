@@ -44,10 +44,16 @@ import { url } from '../lib/format';
       <p><a class="btn btn--primary" href={url('/resume')}>Read my resume</a></p>
     </div>
     <div class="about__photo">
-      <img class="portrait" src={url('/images/farrel-portrait.webp')} alt="Portrait of Farrel Mukti Attallah in a dark suit and blue tie" width="320" height="320" fetchpriority="high" />
-      <figure class="speaking">
+      <figure class="snap snap--portrait">
+        <img src={url('/images/farrel-portrait.webp')} alt="Portrait of Farrel Mukti Attallah in a dark suit and blue tie" width="320" height="320" fetchpriority="high" />
+      </figure>
+      <figure class="snap snap--field">
+        <img src={url('/images/wae-rebo-village.webp')} alt="Farrel in Wae Rebo village, with the cone-shaped houses behind him" width="233" height="188" loading="lazy" />
+        <figcaption aria-hidden="true">Wae Rebo</figcaption>
+      </figure>
+      <figure class="snap snap--speaking">
         <img src={url('/images/speaking.webp')} alt="Farrel speaking with a microphone in front of a presentation slide" width="178" height="240" loading="lazy" />
-        <figcaption class="small muted">Speaking at a competition talk.</figcaption>
+        <figcaption>speaking at a competition talk</figcaption>
       </figure>
     </div>
   </div>
@@ -55,18 +61,25 @@ import { url } from '../lib/format';
 <style>
   .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-8); padding-block: var(--s-8); }
   .about__text { display: grid; gap: var(--s-6); align-content: start; }
-  .about__photo { position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; display: grid; gap: var(--s-6); justify-items: start; }
-  .portrait { width: min(100%, 18rem); height: auto; border-radius: 50%; background: var(--surface); }
-  .speaking { margin: 0; display: grid; gap: var(--s-2); }
-  .speaking img { width: 11rem; height: auto; border-radius: var(--radius); }
+  .about__photo { position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; display: grid; grid-template-columns: repeat(6, 1fr); padding-top: var(--s-6); }
+  .snap { margin: 0; padding: 0.7rem 0.7rem 0; background: var(--surface); box-shadow: var(--shadow-photo); }
+  .snap img { width: 100%; object-fit: cover; }
+  .snap figcaption { font-family: var(--font-hand); font-size: 1.2rem; line-height: 1.1; text-align: center; padding: 0.4rem 0 0.55rem; }
+  .snap--portrait { grid-column: 1 / 5; grid-row: 1; transform: rotate(-2.5deg); z-index: 1; padding-bottom: 2.2rem; }
+  .snap--portrait img { aspect-ratio: 1; }
+  .snap--field { grid-column: 3 / 7; grid-row: 2; margin-top: -3rem; transform: rotate(3deg); z-index: 2; }
+  .snap--field img { aspect-ratio: 5 / 4; }
+  .snap--speaking { grid-column: 1 / 4; grid-row: 3; margin-top: -2rem; transform: rotate(-1.5deg); z-index: 3; }
+  .snap--speaking img { aspect-ratio: 3 / 4; }
   .about__section { display: grid; gap: var(--s-3); max-width: var(--measure); }
   .about__section h2 { font-size: var(--step-2); }
   .skills, .plain { padding-left: 1.1em; display: grid; gap: var(--s-2); max-width: var(--measure); }
   .plain { list-style: none; padding: 0; }
   @media (max-width: 52rem) {
     .about { grid-template-columns: 1fr; }
-    .about__photo { position: static; order: -1; grid-template-columns: auto auto; align-items: end; }
-    .portrait { width: 12rem; }
-    .speaking img { width: 7rem; }
+    .about__photo { position: static; order: -1; max-width: 26rem; grid-template-columns: repeat(12, 1fr); }
+    .snap--portrait { grid-column: 1 / 7; }
+    .snap--field { grid-column: 6 / 13; grid-row: 1; margin-top: 3rem; }
+    .snap--speaking { display: none; }
   }
 </style>

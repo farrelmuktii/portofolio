@@ -1,211 +1,221 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectRow from '../components/ProjectRow.astro';
-import ImpactMap from '../components/ImpactMap.astro';
-import CopyEmail from '../components/CopyEmail.astro';
-import { site, evidence, howIWork } from '../data/site';
+import RouteMap from '../components/RouteMap.astro';
+import WorkSketch from '../components/WorkSketch.astro';
+import Circled from '../components/Circled.astro';
+import { site, credentials, howIWork } from '../data/site';
 import { tbd, url } from '../lib/format';
 
 const work = (await getCollection('work', (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
-const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.id })).sort((a, b) => a.order - b.order);
+const sketchFor: Record<string, 'antam' | 'alamtri' | 'sharia'> = {
+  'antam-gold': 'antam',
+  'alamtri-adro': 'alamtri',
+  'sharia-inclusion-brief': 'sharia',
+};
 const awards = (await getCollection('awards'))
   .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.year - a.data.year)
-  .slice(0, 3);
+  .slice(0, 4);
 ---
 <BaseLayout>
-  <!-- 1. Hero: who, what, proof. The evidence notes are the page's one bold move. -->
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero__main">
-      <p class="hero__name">{site.name}</p>
+  <!-- 1. Hero: who, in one line of story, then the route that proves it. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__text">
       <h1 id="hero-title" class="hero__title">{site.headline}</h1>
-      <p class="hero__sub">
-        Final-year finance student at {site.university}. I value companies<a class="ref" href="#ev-1" aria-label="Evidence 1">1</a>,
-        write policy briefs on financial inclusion<a class="ref" href="#ev-2" aria-label="Evidence 2">2</a>, and have taught 800+ students in 7 regions of Indonesia<a class="ref" href="#ev-3" aria-label="Evidence 3">3</a>.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href={url('/work')}>See case studies</a>
-        <a class="btn btn--secondary btn--lg" href={url(site.cv.path)} download>
-          {site.cv.label} <span class="btn__meta">({site.cv.meta})</span>
-        </a>
+      <div class="hero__side">
+        <p class="hero__sub">
+          I'm Farrel, a final-year finance student at {site.university}. I value companies,
+          write policy briefs on financial inclusion, and have taught{' '}
+          <Circled kind="underline" seed="800">800+ students</Circled> as a volunteer in 7 regions of Indonesia.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href={url('/work')}>See case studies</a>
+          <a class="btn btn--secondary btn--lg" href={url(site.cv.path)} download>
+            {site.cv.label} <span class="btn__meta">({site.cv.meta})</span>
+          </a>
+        </div>
       </div>
-      <p class="hero__status small" set:html={tbd(`${site.availability} Based in ${site.city} (WIB, UTC+7).`)} />
     </div>
-
-    <!-- 2. Proof strip, written as margin notes: every number links to its evidence. -->
-    <aside class="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title" class="evidence__title">Evidence</h2>
-      <ol class="evidence__list">
-        {evidence.map((e, i) => (
-          <li id={`ev-${i + 1}`} style={`--i:${i}`}>
-            <a href={url(e.href)}>
-              <span class="evidence__n" aria-hidden="true">{i + 1}</span>
-              <span class="evidence__value num" set:html={tbd(e.value)} />
-              <span class="evidence__label">{e.label}<span class="arrow" aria-hidden="true">&nbsp;→</span></span>
-            </a>
-          </li>
+    <div class="wrap wrap--wide hero__map">
+      <RouteMap />
+    </div>
+    <!-- 2. Proof in one line: each item links to where it can be checked. -->
+    <div class="wrap">
+      <ul class="ledger" aria-label="Credentials">
+        {credentials.map((c) => (
+          <li><a href={url(c.href)}><span class="ledger__v num">{c.value}</span> <span class="ledger__l">{c.label}</span></a></li>
         ))}
-      </ol>
-    </aside>
+      </ul>
+    </div>
   </section>
 
-  <!-- 3. Selected work -->
-  <section class="section wrap" aria-labelledby="work-title">
-    <div class="section__head">
-      <h2 id="work-title">Selected work</h2>
-      <a class="link" href={url('/work')}>See all case studies<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
+  <!-- 3. Selected work: each piece shown by the chart that carries it. -->
+  <section class="work wrap" aria-labelledby="work-title">
+    <div class="work__head">
+      <h2 id="work-title" class="work__title">Three notes I would defend in an interview</h2>
+      <p class="muted">Each one ships with the model or brief, so you can check my numbers.</p>
     </div>
-    <ol class="plist">
-      {work.map((entry) => <ProjectRow entry={entry} />)}
-    </ol>
-  </section>
-
-  <!-- 4. Impact snippet -->
-  <section class="section wrap impact-snip" aria-labelledby="impact-title">
-    <div class="impact-snip__text">
-      <h2 id="impact-title">Teaching and leading in 7 regions</h2>
-      <p class="lede">Outside the spreadsheet, I volunteer as a teacher and lead education teams, from Raja Ampat to Sukabumi. Each region on the map has a short record of what I did.</p>
-      <dl class="agg">
-        <div><dt>Regions</dt><dd class="num">7</dd></div>
-        <div><dt>Students taught</dt><dd class="num">800+</dd></div>
-        <div><dt>Programmes</dt><dd class="num">9</dd></div>
-      </dl>
-      <a class="link" href={url('/impact')}>See the 7 regions<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
-    </div>
-    <a class="impact-snip__map" href={url('/impact')} aria-label="Open the Leadership and Impact page">
-      <ImpactMap regions={regions} />
-    </a>
-  </section>
-
-  <!-- 5. Selected awards -->
-  <section class="section wrap" aria-labelledby="awards-title">
-    <div class="section__head">
-      <h2 id="awards-title">Selected awards</h2>
-      <a class="link" href={url('/awards')}>Show all awards<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
-    </div>
-    <ol class="top-awards">
-      {awards.map((a) => (
-        <li>
-          <span class="top-awards__year num">{a.data.year}</span>
-          <h3 set:html={tbd(a.data.title)} />
-          <p class="small muted"><Fragment set:html={tbd(a.data.rank)} />, <Fragment set:html={tbd(a.data.organizer)} /></p>
+    <ol class="sheets">
+      {work.map((entry, i) => (
+        <li class:list={['sheet', i === 0 && 'sheet--lead']} style={`--tilt:${[-0.6, 0.5, -0.4][i]}deg`}>
+          <a href={url(`/work/${entry.id}`)} class="sheet__link">
+            <div class="sheet__text">
+              <p class="sheet__meta small">
+                <span>{entry.data.category}</span>
+                <time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</time>
+              </p>
+              <h3 class="sheet__title" set:html={tbd(entry.data.title)} />
+              <p class="sheet__summary" set:html={tbd(entry.data.summary)} />
+              <span class="sheet__cta small">Read case study<span class="arrow" aria-hidden="true">&nbsp;→</span></span>
+            </div>
+            {sketchFor[entry.id] && (
+              <div class="sheet__chart"><WorkSketch kind={sketchFor[entry.id]} /></div>
+            )}
+          </a>
         </li>
       ))}
     </ol>
+    <p class="work__all"><a class="link" href={url('/work')}>See all case studies<span class="arrow" aria-hidden="true">&nbsp;→</span></a></p>
   </section>
 
-  <!-- 6. How I work -->
-  <section class="section wrap how" aria-labelledby="how-title">
-    <h2 id="how-title" class="how__title">How I work</h2>
-    <p class="how__text">{howIWork}</p>
-  </section>
-
-  <!-- 7. Close and contact -->
-  <section class="section wrap close" aria-labelledby="close-title">
-    <h2 id="close-title">If you are hiring in investment, energy or mining finance, I would like to hear from you.</h2>
-    <p class="lede">Email is the fastest way to reach me. I usually reply within 2 working days.</p>
-    <div class="close__actions">
-      <CopyEmail size="lg" />
+  <!-- 4. How I work: one sentence, set large. -->
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap how__inner">
+      <h2 id="how-title" class="how__title">How I work</h2>
+      <blockquote class="how__quote">
+        <p>I listen first, then plan with the people a decision affects. I use AI to search wider and work faster, and{' '}<Circled kind="underline" seed="check">I check every number myself</Circled> before it goes into a model.</p>
+      </blockquote>
+      <p class="how__more small muted">Each case study lists its assumptions and what could prove me wrong.</p>
     </div>
-    <p class="close__more">
-      <a class="link" href={site.linkedin} rel="me noopener">Connect on LinkedIn</a>
-      <a class="link" href={url(site.cv.path)} download>Download CV (PDF)</a>
-    </p>
+  </section>
+
+  <!-- 5. Awards: a short ledger, not a grid of cards. -->
+  <section class="awards wrap" aria-labelledby="awards-title">
+    <div class="awards__head">
+      <h2 id="awards-title">Selected awards</h2>
+      <p class="muted small">15 first places in 33 competitions, 2023–2025.</p>
+    </div>
+    <ol class="ledger-list">
+      {awards.map((a) => (
+        <li>
+          <span class="ledger-list__year num">{a.data.year}</span>
+          <span class="ledger-list__title" set:html={tbd(a.data.title)} />
+          <span class="ledger-list__rank small muted"><Fragment set:html={tbd(a.data.rank)} />, <Fragment set:html={tbd(a.data.organizer)} /></span>
+        </li>
+      ))}
+    </ol>
+    <p><a class="link" href={url('/awards')}>Show all awards<span class="arrow" aria-hidden="true">&nbsp;→</span></a></p>
   </section>
 </BaseLayout>
 
 <style>
-  /* Hero */
-  .hero {
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(var(--s-6), 5vw, var(--s-9)); }
+  .hero__text {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
-    gap: var(--s-8);
-    padding-block: var(--s-8) var(--s-8);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--s-6) var(--s-8);
     align-items: end;
   }
-  .hero__name { font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-4); }
-  .hero__title { font-size: var(--step-5); max-width: 17ch; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
-  .hero__sub { font-size: var(--step-1); max-width: 34rem; margin-top: var(--s-5); color: var(--ink); }
-  .ref {
-    font-family: var(--font-sans);
-    font-size: 0.65em;
-    font-weight: 700;
-    vertical-align: super;
-    line-height: 0;
-    padding-inline: 0.2em;
-    color: var(--accent);
-    text-decoration: none;
+  .hero__title {
+    font-size: var(--step-6);
+    font-weight: 380;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 72;
+    max-width: 13ch;
   }
-  .ref:hover { text-decoration: underline; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-  .hero__status { margin-top: var(--s-4); color: var(--ink-muted); }
+  .hero__sub { font-size: var(--step-1); line-height: 1.5; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .hero__map { margin-top: clamp(var(--s-5), 3vw, var(--s-7)); }
 
-  .evidence { border-left: 1px solid var(--rule); padding-left: var(--s-5); }
-  .evidence__title { font-family: var(--font-sans); font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); }
-  .evidence__list { list-style: none; padding: 0; }
-  .evidence__list li { border-top: 1px solid var(--rule); }
-  .evidence__list li:first-child { border-top: 0; }
-  .evidence__list a {
+  .ledger {
+    list-style: none;
+    padding: var(--s-4) 0 0;
+    margin-top: var(--s-6);
+    border-top: 2px solid var(--ink);
     display: grid;
-    grid-template-columns: 1.25rem auto;
-    grid-template-areas: 'n value' '. label';
-    column-gap: var(--s-2);
-    padding-block: var(--s-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-6);
+  }
+  .ledger a { display: grid; gap: 0.15rem; text-decoration: none; }
+  .ledger__v { font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.1; }
+  .ledger__l { font-size: var(--step--1); color: var(--ink-muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .ledger a:hover .ledger__l { color: var(--ink); text-decoration: underline; }
+  }
+
+  /* ---------- Work ---------- */
+  .work { padding-block: clamp(var(--s-8), 9vw, 10rem) var(--s-8); }
+  .work__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-7); max-width: 40rem; }
+  .work__title { font-size: var(--step-4); font-weight: 400; letter-spacing: -0.02em; }
+  .sheets { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+  .sheet--lead { grid-column: 1 / -1; }
+  .sheet__link {
+    display: grid;
+    gap: var(--s-5);
+    height: 100%;
+    padding: clamp(var(--s-5), 3vw, var(--s-7));
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: inherit;
     text-decoration: none;
+    transform: rotate(var(--tilt));
+    box-shadow: 0 1px 0 var(--rule), 0 14px 24px -22px rgb(27 32 38 / 0.5);
+    transition: transform var(--dur-move) var(--ease-out), border-color var(--dur-hover) ease;
   }
-  .evidence__list li:target a { background: var(--accent-soft); }
-  .evidence__n { grid-area: n; font-size: var(--step--1); font-weight: 700; color: var(--accent); padding-top: 0.55rem; }
-  .evidence__value { grid-area: value; font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.1; }
-  .evidence__label { grid-area: label; font-size: var(--step--1); color: var(--ink-muted); }
-  .evidence__list a:hover .evidence__label { color: var(--ink); text-decoration: underline; }
-
-  /* One orchestrated load moment: notes settle in after the headline. */
-  @media (prefers-reduced-motion: no-preference) {
-    .evidence__list li { animation: settle 420ms var(--ease-out) both; animation-delay: calc(160ms + var(--i) * 60ms); }
-    @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+  .sheet--lead .sheet__link { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: var(--s-7); }
+  .sheet__text { display: grid; gap: var(--s-3); align-content: start; }
+  .sheet__meta { display: flex; gap: var(--s-3); color: var(--ink-muted); }
+  .sheet__meta span { color: var(--ink); font-weight: 600; }
+  .sheet__title { font-size: var(--step-2); font-weight: 500; line-height: 1.2; transition: color var(--dur-hover) ease; }
+  .sheet--lead .sheet__title { font-size: var(--step-3); }
+  .sheet__summary { color: var(--ink-muted); max-width: var(--measure); }
+  .sheet__cta { color: var(--accent); font-weight: 600; }
+  .sheet__chart { align-self: end; max-width: 26rem; width: 100%; }
+  .sheet--lead .sheet__chart { justify-self: end; }
+  @media (hover: hover) and (pointer: fine) {
+    .sheet__link:hover { transform: rotate(0deg) translateY(-2px); border-color: var(--rule-strong); }
+    .sheet__link:hover .sheet__title { color: var(--accent); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .evidence__list li { animation: fade 300ms ease both; animation-duration: 300ms !important; }
-    @keyframes fade { from { opacity: 0; } }
+  .work__all { margin-top: var(--s-7); }
+
+  /* ---------- How I work: a quiet full-bleed band ---------- */
+  .how { background: var(--paper-deep); padding-block: clamp(var(--s-8), 8vw, 9rem); }
+  .how__inner { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr); gap: var(--s-3) var(--s-7); }
+  .how__title { font-family: var(--font-sans); font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); padding-top: 0.9rem; }
+  .how__quote { font-family: var(--font-serif); font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 30ch; }
+  .how__more { grid-column: 2; }
+
+  /* ---------- Awards: dense ledger ---------- */
+  .awards { padding-block: var(--s-8) var(--s-6); display: grid; gap: var(--s-5); }
+  .awards__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); }
+  .awards__head h2 { font-size: var(--step-2); }
+  .ledger-list { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+  .ledger-list li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-1) var(--s-5);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
   }
-
-  .plist { padding: 0; }
-
-  /* Impact */
-  .impact-snip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; }
-  .impact-snip__text { display: grid; gap: var(--s-5); justify-items: start; }
-  .impact-snip__map { display: block; border-radius: var(--radius); }
-  .agg { display: flex; flex-wrap: wrap; gap: var(--s-6); }
-  .agg dt { font-size: var(--step--1); color: var(--ink-muted); }
-  .agg dd { font-family: var(--font-serif); font-size: var(--step-3); line-height: 1.2; }
-
-  /* Awards */
-  .top-awards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
-  .top-awards li { border-top: 2px solid var(--ink); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
-  .top-awards__year { font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); }
-  .top-awards h3 { font-weight: 500; }
-
-  /* How I work */
-  .how { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: var(--s-6); }
-  .how__title { font-size: var(--step-2); }
-  .how__text { font-family: var(--font-serif); font-size: var(--step-2); line-height: 1.45; max-width: 36rem; }
-
-  /* Close */
-  .close { display: grid; gap: var(--s-5); }
-  .close h2 { font-size: var(--step-4); max-width: 24ch; font-weight: 400; }
-  .close__more { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+  .ledger-list__year { color: var(--ink-muted); font-size: var(--step--1); }
+  .ledger-list__title { font-family: var(--font-serif); font-size: var(--step-1); }
 
   @media (max-width: 56rem) {
-    .hero { grid-template-columns: 1fr; gap: var(--s-6); padding-top: var(--s-6); }
-    .evidence { border-left: 0; padding-left: 0; border-top: 2px solid var(--ink); padding-top: var(--s-3); }
-    .evidence__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); }
-    .evidence__list li:nth-child(2) { border-top: 0; }
-    .impact-snip, .how { grid-template-columns: 1fr; }
-    .top-awards { grid-template-columns: 1fr; }
+    .hero__text { grid-template-columns: 1fr; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sheets { grid-template-columns: 1fr; }
+    .sheet--lead .sheet__link { grid-template-columns: 1fr; gap: var(--s-5); }
+    .sheet--lead .sheet__chart { justify-self: start; }
+    .how__inner { grid-template-columns: 1fr; }
+    .how__more { grid-column: 1; }
+    .ledger-list li { grid-template-columns: 3.5rem minmax(0, 1fr); }
+    .ledger-list__rank { grid-column: 2; }
   }
   @media (max-width: 30rem) {
-    .evidence__list { grid-template-columns: 1fr; }
-    .evidence__list li:nth-child(2) { border-top: 1px solid var(--rule); }
     .hero__actions .btn { width: 100%; }
+    .sheet__link { transform: none; }
   }
 </style>

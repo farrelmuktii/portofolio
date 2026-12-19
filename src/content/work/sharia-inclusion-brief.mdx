@@ -17,7 +17,7 @@ date: 2026-11-06
 keyNumbers:
   - { label: "Sharia inclusion, 2026", value: "13.24%", note: "SNLIK 2026 (OJK, LPS, BPS)" }
   - { label: "Sharia literacy, 2026", value: "43.07%", note: "Conventional: 69.57%" }
-  - { label: "Literacy-to-use gap, sharia", value: "30 pts", note: "Conventional use is about 24 pts above literacy" }
+  - { label: "Literacy-to-use gap, sharia", value: "30 pts", note: "Conventional use is about 24 pts above literacy", pen: "the whole brief is about this gap" }
   - { label: "Shortfall vs 2027 target", value: "≈9.5 pts", note: "Target 23% (PEPK Roadmap); author's extrapolation" }
 files:
   - { label: "policy brief (PDF, in Indonesian)", type: "PDF", date: "Nov 2026", href: "/files/sharia-inclusion-policy-brief.pdf" }
@@ -28,6 +28,7 @@ featured: true
 order: 3
 ---
 import PairBars from '../../components/PairBars.astro';
+import PenNote from '../../components/PenNote.astro';
 
 ## Context and question
 
@@ -37,9 +38,9 @@ Indonesia's national financial literacy (69.57%) and inclusion (93.61%) indices 
 
 I used SNLIK 2019–2026 (OJK, LPS, BPS), the PEPK Roadmap 2023–2027 and published research, structured the causes as a MECE issue tree, compared four policy options, and turned the chosen one into a phased 2027–2029 roadmap. The interactive data project maps literacy and inclusion gaps by financial sector.
 
-SNLIK 2026 surveyed 75,000 respondents in 38 provinces, against 10,800 in 34 provinces in 2024–2025, so I read the time series as direction, not precise change.
+SNLIK 2026 surveyed 75,000 respondents in 38 provinces, against 10,800 in 34 provinces in 2024–2025, so I read the time series as direction, not precise change.<PenNote tilt={-2}>Read the trend, not the decimals.</PenNote>
 
-## Core chart
+## Knowing is not the bottleneck
 
 <PairBars
   title="In conventional finance, use runs ahead of knowledge. In sharia finance, it lags far behind"
@@ -56,7 +57,7 @@ SNLIK 2026 surveyed 75,000 respondents in 38 provinces, against 10,800 in 34 pro
 
 ## What it means
 
-Chasing literacy alone will not close the gap. I recommend shifting from more education to more paths to use, in six prioritised steps for 2027–2029, starting with comparable measurement, education that ends with an opened account, and controlled trials of presenting the sharia option where money already flows (payroll, school fees, digital wallets). The expected result is a rise in the use-to-literacy ratio from 30.7% to about 40% by 2029, equal to sharia inclusion of about 17% (an indicative target that needs recalibrating).
+Chasing literacy alone will not close the gap.<PenNote tilt={2}>Conventional finance is the mirror image: people use it more than they understand it.</PenNote> I recommend shifting from more education to more paths to use, in six prioritised steps for 2027–2029, starting with comparable measurement, education that ends with an opened account, and controlled trials of presenting the sharia option where money already flows (payroll, school fees, digital wallets). The expected result is a rise in the use-to-literacy ratio from 30.7% to about 40% by 2029, equal to sharia inclusion of about 17% (an indicative target that needs recalibrating).
 
 ## Risks and limitations
 

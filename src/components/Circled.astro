@@ -1,0 +1,34 @@
+---
+/**
+ * Inline text with a pen mark drawn around or under it, the way an analyst
+ * marks up a printed note. The mark is decorative (aria-hidden); the text
+ * stays plain text. kind: 'circle' | 'underline' | 'box'.
+ */
+import { roughEllipse, roughUnderline, roughLine, seedOf } from '../lib/sketch';
+interface Props { kind?: 'circle' | 'underline' | 'box'; seed?: string; tone?: 'pen' | 'sea' }
+const { kind = 'circle', seed = '', tone = 'pen' } = Astro.props;
+const text = await Astro.slots.render('default');
+const s = seedOf(seed || text);
+// Drawn in a 100×40 box and stretched to the text with preserveAspectRatio="none";
+// non-scaling-stroke keeps the pen width even.
+const d =
+  kind === 'circle' ? roughEllipse(100, 40, s, 0.05)
+  : kind === 'underline' ? roughUnderline(100, s)
+  : [roughLine(1, 2, 99, 1, s), roughLine(99, 1, 98, 39, s + 1), roughLine(98, 39, 2, 38, s + 2), roughLine(2, 38, 1, 2, s + 3)].join(' ');
+---
+<span class:list={['pen-mark', `pen-mark--${kind}`, `pen-mark--${tone}`]}><Fragment set:html={text} /><svg viewBox={kind === 'underline' ? '0 0 100 12' : '0 0 100 40'} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={d} pathLength="1" vector-effect="non-scaling-stroke" /></svg></span>
+<style>
+  .pen-mark { position: relative; white-space: nowrap; }
+  .pen-mark svg { position: absolute; overflow: visible; pointer-events: none; }
+  .pen-mark path { fill: none; stroke: var(--pen); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pen-mark--sea path { stroke: var(--sea); }
+  .pen-mark--circle svg { inset: -0.32em -0.45em -0.28em -0.4em; width: calc(100% + 0.85em); height: calc(100% + 0.6em); }
+  .pen-mark--box svg { inset: -0.15em -0.3em; width: calc(100% + 0.6em); height: calc(100% + 0.3em); }
+  .pen-mark--underline svg { left: -0.1em; bottom: -0.32em; width: calc(100% + 0.2em); height: 0.42em; }
+
+  /* Drawn in once when it scrolls into view (see BaseLayout script). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .pen-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease-in-out); }
+    :global(html.js) .pen-mark.is-drawn path { stroke-dashoffset: 0; }
+  }
+</style>

@@ -113,8 +113,31 @@ const strip = (s: string) => s.replace(/[\[\]]/g, '');
   .meta dt { color: var(--ink-muted); }
   .meta dd { font-weight: 500; }
 
-  .cs__grid { display: grid; grid-template-columns: 12rem minmax(0, var(--measure)); gap: var(--s-7); padding-bottom: var(--s-6); }
-  .cs__body { min-width: 0; display: grid; gap: var(--s-7); align-content: start; }
+  .cs__grid { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s-7); padding-bottom: var(--s-6); }
+  /* The body is a printed working copy: a sheet with a wide right margin for pen notes. */
+  .cs__body {
+    --pad: clamp(var(--s-5), 4vw, var(--s-8));
+    min-width: 0;
+    max-width: calc(var(--measure) + 2 * var(--pad));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+    align-content: start;
+    padding: var(--pad);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 0 var(--rule), 0 24px 40px -36px rgb(27 32 38 / 0.55);
+  }
+  @media (min-width: 80rem) {
+    .cs__body { max-width: calc(var(--measure) + var(--pad) + 18rem); padding-right: 18rem; }
+    /* Exhibits use the full sheet; prose keeps the reading measure and the margin. */
+    .cs__body > :global(.tiles),
+    .cs__prose :global(figure),
+    .cs__prose :global(.table-scroll),
+    .cs__prose > :global(table) { clear: right; margin-right: -14rem; max-width: none; }
+    .cs__prose > :global(table) { width: calc(100% + 14rem); }
+    .cs__body > :global(.tiles) :global(.tiles__grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .cs__prose :global(h2:first-child) { margin-top: 0; }
   .cs__section { display: grid; gap: var(--s-4); }
   .credits { padding-left: 1.1em; }
@@ -132,7 +155,8 @@ const strip = (s: string) => s.replace(/[\[\]]/g, '');
   .next__title { font-family: var(--font-serif); font-size: var(--step-2); }
 
   @media (max-width: 60rem) {
-    .cs__grid { grid-template-columns: 1fr; }
+    .cs__grid { grid-template-columns: minmax(0, 1fr); }
+    .cs__body { margin-inline: calc(-1 * var(--gutter) / 2); }
     .cs__toc { display: none; }
   }
 </style>

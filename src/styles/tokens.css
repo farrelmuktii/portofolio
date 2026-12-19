@@ -7,6 +7,8 @@
   /* Type */
   --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Pen layer: stand-in for Farrel's scanned handwriting (see docs/design-brief.md, "Pen layer"). */
+  --font-hand: 'Caveat Variable', 'Bradley Hand', 'Segoe Print', cursive;
 
   /* Type scale, ratio ~1.25 from a 17px base */
   --step--1: 0.875rem;  /* 14 */
@@ -16,6 +18,7 @@
   --step-3: 1.875rem;   /* 30 */
   --step-4: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
   --step-5: clamp(2.4rem, 1.5rem + 3.6vw, 3.75rem);
+  --step-6: clamp(2.75rem, 1.2rem + 5.6vw, 6.25rem);   /* display: home hero only */
 
   /* Space, 4px base */
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
@@ -39,15 +42,22 @@
   --dur-pop: 180ms;
   --dur-move: 220ms;
 
-  /* Light palette: cool paper, not cream */
-  --paper: #f4f5f2;
-  --surface: #ffffff;
+  /* Light palette: printed-note paper, a touch warmer than before but not cream */
+  --paper: #f3f2ec;
+  --paper-deep: #e9e7de;   /* bands, map land */
+  --surface: #fdfcf8;      /* the "sheet" a note is printed on */
   --ink: #1b2026;
   --ink-muted: #4f5761;
-  --rule: #d9dcd6;
+  --rule: #dad7cd;
   --rule-strong: #858d96; /* 3:1 on paper, for control borders */
   --tbd-bg: #fff3c4;
   --tbd-ink: #5c4400;
+
+  /* Pen: the analyst's red pen. Annotation only, never buttons or links. 5.6:1 on paper. */
+  --pen: #b2361f;
+  /* Sea: from the Raja Ampat and Banda Neira photos. Data highlight and the route line. */
+  --sea: #1d5f73;
+  --shadow-photo: 0 1px 1px rgb(27 32 38 / 0.08), 0 6px 14px -6px rgb(27 32 38 / 0.28);
 
   /* Accent options */
   --navy: #1f3a5f;
@@ -67,6 +77,7 @@
 /* Dark palette */
 :root[data-theme='dark'] {
   --paper: #13171c;
+  --paper-deep: #1b2026;
   --surface: #1a1f25;
   --ink: #e7e9ea;
   --ink-muted: #a7afb8;
@@ -74,6 +85,9 @@
   --rule-strong: #6f7883;
   --tbd-bg: #4a3b0c;
   --tbd-ink: #ffe6a3;
+  --pen: #ff9d85;
+  --sea: #86c6d6;
+  --shadow-photo: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 18px -8px rgb(0 0 0 / 0.6);
 
   --navy: #9dbde6;
   --forest: #94c9a5;

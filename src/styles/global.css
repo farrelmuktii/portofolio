@@ -7,8 +7,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--s-4)); /* WCAG 2.4.11 */
-  background: var(--paper);
+  /* Paper grain: a faint fibre texture so the page reads as paper, not a flat fill. */
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+:root[data-theme='dark'] { background-image: none; }
 
 body {
   min-height: 100dvh;
@@ -18,13 +20,15 @@ body {
   font-size: var(--step-0);
   line-height: 1.6;
   color: var(--ink);
-  background: var(--paper);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: 'kern';
 }
 
 main { flex: 1; }
+
+
 
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
@@ -64,6 +68,7 @@ a:where(:not([class])):hover { text-decoration-thickness: 2px; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.wrap--wide { max-width: 88rem; }
 .section { padding-block: var(--s-8); }
 .section + .section {
   /* rule aligned with the content edge, not the padded box */
@@ -231,4 +236,9 @@ td[align='right'], th[align='right'], .r { text-align: right; }
   body { background: #fff; color: #000; font-size: 11pt; }
   a { color: inherit; text-decoration: none; }
   .tbd { background: none; color: inherit; }
+}
+
+/* Wide markdown tables scroll sideways on small screens instead of widening the page. */
+@media (max-width: 48rem) {
+  .prose > table { display: block; overflow-x: auto; }
 }
