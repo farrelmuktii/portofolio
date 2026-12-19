@@ -42,6 +42,8 @@ const work = defineCollection({
       .default([]),
     /** Block 13: credits. */
     credits: z.array(z.object({ name: z.string(), role: z.string() })).default([]),
+    /** Shown instead of the file list when files cannot be shared. */
+    filesNote: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     isValuation: z.boolean().default(false),
@@ -57,7 +59,7 @@ const awards = defineCollection({
     category: z.enum(['Competition', 'Academic', 'Scholarship', 'Leadership']),
     level: z.enum(['International', 'National', 'Campus']),
     year: z.number(),
-    whatItTook: z.string(),
+    whatItTook: z.string().optional(),
     certificate: z.string().optional(),
     pinned: z.boolean().default(false),
   }),
@@ -69,13 +71,15 @@ const regions = defineCollection({
     name: z.string(),
     province: z.string(),
     /** Marker position on the map, in degrees. */
-    lon: z.number(),
-    lat: z.number(),
+    lon: z.number().optional(),
+    lat: z.number().optional(),
     role: z.string(),
-    dates: z.string(),
-    reached: z.string(),
+    dates: z.string().optional(),
+    reached: z.string().optional(),
     did: z.string(),
-    outcome: z.string(),
+    outcome: z.string().optional(),
+    /** Path inside /public, e.g. /images/raja-ampat-papua.webp */
+    photo: z.string().optional(),
     photoAlt: z.string().optional(),
     order: z.number(),
   }),

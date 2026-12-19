@@ -4,24 +4,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ImpactMap from '../components/ImpactMap.astro';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import map from '../data/indonesia-map.json';
-import { tbd } from '../lib/format';
+import { tbd, url } from '../lib/format';
 
 const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.id })).sort((a, b) => a.order - b.order);
 ---
 <BaseLayout title="Leadership and impact" description="Teaching and programme leadership in 7 regions of Indonesia: what I did in each region, who it reached and what changed.">
   <div class="wrap page-head">
     <h1>Leadership and impact</h1>
-    <p class="lede">I have taught and led programmes in 7 regions of Indonesia. Select a number on the map, or read the list below, to see what I did in each place and what changed.</p>
+    <p class="lede">As a volunteer, I have taught more than 800 students in 7 regions of Indonesia. Select a number on the map, or read the list below, to see what I did in each place.</p>
+    <p class="quote">“Listen first, then plan with the people who live there.” That is what the road taught me.</p>
     <dl class="agg">
       <div><dt>Regions</dt><dd class="num">7</dd></div>
-      <div><dt>People reached</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
-      <div><dt>Programmes led</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
-      <div><dt>Period</dt><dd class="num"><span class="tbd">[YYYY–YYYY]</span></dd></div>
+      <div><dt>Students taught</dt><dd class="num">800+</dd></div>
+      <div><dt>Volunteer programmes</dt><dd class="num">9</dd></div>
+      <div><dt>Education teams led</dt><dd class="num">3</dd></div>
     </dl>
   </div>
 
   <section class="wrap" aria-label="Map">
-    <ImpactMap regions={regions} interactive caption={`Marker positions are placeholders until the real regions are confirmed. Base map: ${map.source}`} />
+    <ImpactMap regions={regions} interactive caption={`The seventh region is not on the map yet. Base map: ${map.source}`} />
   </section>
 
   <section class="wrap regions" aria-labelledby="regions-title">
@@ -32,14 +33,20 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
           <div class="region__text">
             <p class="region__n num" aria-hidden="true">{r.order}</p>
             <h3><Fragment set:html={tbd(r.name)} />, <Fragment set:html={tbd(r.province)} /></h3>
-            <p class="region__meta small"><Fragment set:html={tbd(r.role)} /><br /><Fragment set:html={tbd(r.dates)} /></p>
+            <p class="region__meta small"><Fragment set:html={tbd(r.role)} />{r.dates && <><br />{r.dates}</>}</p>
             <dl class="region__facts">
-              <div><dt>Reached</dt><dd set:html={tbd(r.reached)} /></div>
+              {r.reached && <div><dt>Reached</dt><dd set:html={tbd(r.reached)} /></div>}
               <div><dt>What I did</dt><dd set:html={tbd(r.did)} /></div>
-              <div><dt>What changed</dt><dd set:html={tbd(r.outcome)} /></div>
+              {r.outcome && <div><dt>What changed</dt><dd set:html={tbd(r.outcome)} /></div>}
             </dl>
           </div>
-          <PhotoPlaceholder label={`[Photo: ${r.photoAlt ?? 'region'}]`} ratio="4 / 3" class="region__photo" />
+          {r.photo ? (
+            <figure class="region__photo">
+              <img src={url(r.photo)} alt={r.photoAlt ?? ''} width="480" height="360" loading="lazy" decoding="async" />
+            </figure>
+          ) : (
+            <PhotoPlaceholder label={`[Photo from ${r.name}]`} ratio="4 / 3" class="region__photo" />
+          )}
         </li>
       ))}
     </ol>
@@ -48,9 +55,9 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
   <section class="wrap timeline-sec" aria-labelledby="timeline-title">
     <h2 id="timeline-title">Timeline</h2>
     <ol class="timeline">
-      {regions.map((r) => (
+      {regions.filter((r) => r.dates).sort((a, b) => Date.parse('1 ' + a.dates!.split(' – ')[0]) - Date.parse('1 ' + b.dates!.split(' – ')[0])).map((r) => (
         <li>
-          <span class="timeline__date small" set:html={tbd(r.dates)} />
+          <span class="timeline__date small">{r.dates}</span>
           <span class="timeline__what"><Fragment set:html={tbd(r.role)} />, <Fragment set:html={tbd(r.name)} /></span>
         </li>
       ))}
@@ -76,6 +83,9 @@ const regions = (await getCollection('regions')).map((r) => ({ ...r.data, id: r.
     outline: none;
   }
   .region:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: var(--s-5); }
+  .region__photo { margin: 0; }
+  .region__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+  .quote { font-family: var(--font-serif); font-size: var(--step-1); max-width: var(--measure); }
   .region__text { display: grid; gap: var(--s-3); align-content: start; }
   .region__n { font-size: var(--step--1); font-weight: 700; color: var(--accent); }
   .region__meta { color: var(--ink-muted); }

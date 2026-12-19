@@ -1,0 +1,72 @@
+---
+/**
+ * Static football-field chart (Panduan v2, block 7): value ranges by method,
+ * labelled directly, with an optional reference line (e.g. market value).
+ * Renders as SVG at build time: no JavaScript.
+ */
+interface Row { label: string; low: number; high: number; mid?: number }
+interface Props {
+  title: string;
+  description: string;
+  rows: Row[];
+  unit: string;
+  min: number;
+  max: number;
+  ticks: number[];
+  marker?: { label: string; value: number };
+  source?: string;
+  format?: (n: number) => string;
+}
+const { title, description, rows, unit, min, max, ticks, marker, source } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+const W = 640, labelW = 210, rowH = 46, top = 10, plotW = W - labelW - 24;
+const H = top + rows.length * rowH + 34;
+const x = (v: number) => labelW + ((v - min) / (max - min)) * plotW;
+---
+<figure class="ff">
+  <figcaption class="ff__title">{title}</figcaption>
+  <div class="ff__scroll">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${description}`}>
+      {ticks.map((t) => (
+        <g>
+          <line x1={x(t)} x2={x(t)} y1={top} y2={H - 26} class="ff__grid" />
+          <text x={x(t)} y={H - 8} text-anchor="middle" class="ff__tick">{fmt(t)}</text>
+        </g>
+      ))}
+      {rows.map((r, i) => {
+        const y = top + i * rowH + 12;
+        return (
+          <g>
+            <text x={0} y={y + 14} class="ff__label">{r.label}</text>
+            <rect x={x(r.low)} y={y} width={x(r.high) - x(r.low)} height={20} rx="2" class="ff__bar" />
+            <text x={x(r.low) - 6} y={y + 15} text-anchor="end" class="ff__val">{fmt(r.low)}</text>
+            <text x={x(r.high) + 6} y={y + 15} class="ff__val">{fmt(r.high)}</text>
+            {r.mid !== undefined && <circle cx={x(r.mid)} cy={y + 10} r="4.5" class="ff__mid" />}
+          </g>
+        );
+      })}
+      {marker && (
+        <g>
+          <line x1={x(marker.value)} x2={x(marker.value)} y1={top - 4} y2={H - 26} class="ff__marker" />
+          <text x={x(marker.value) + 5} y={top + 4} class="ff__marker-label">{marker.label}</text>
+        </g>
+      )}
+    </svg>
+  </div>
+  <p class="ff__desc small"><span class="ff__unit">{unit}.</span> {description}{source && <> Source: {source}</>}</p>
+</figure>
+<style>
+  .ff { margin-block: var(--s-6); font-family: var(--font-sans); }
+  .ff__title { font-family: var(--font-serif); font-size: var(--step-1); font-weight: 500; margin-bottom: var(--s-3); text-wrap: balance; }
+  .ff__scroll { overflow-x: auto; }
+  .ff svg { min-width: 520px; width: 100%; height: auto; }
+  .ff__grid { stroke: var(--rule); stroke-width: 1; }
+  .ff__tick, .ff__val { fill: var(--ink-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ff__label { fill: var(--ink); font-size: 13px; }
+  .ff__bar { fill: color-mix(in oklab, var(--accent) 30%, var(--paper)); stroke: var(--accent); stroke-width: 1; }
+  .ff__mid { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+  .ff__marker { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .ff__marker-label { fill: var(--ink); font-size: 12px; font-weight: 600; }
+  .ff__desc { margin-top: var(--s-3); color: var(--ink-muted); }
+  .ff__unit { color: var(--ink); font-weight: 600; }
+</style>

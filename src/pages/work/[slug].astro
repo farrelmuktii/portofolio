@@ -71,8 +71,14 @@ const strip = (s: string) => s.replace(/[\[\]]/g, '');
         <!-- Block 12: files -->
         <section class="cs__section" aria-labelledby="files">
           <h2 id="files">Files</h2>
-          <p class="muted">Open the model to check every assumption and formula.</p>
-          <FileList files={d.files} />
+          {d.filesNote ? (
+            <p class="muted" set:html={tbd(d.filesNote)} />
+          ) : (
+            <>
+              <p class="muted">Open the files to check every assumption and formula.</p>
+              <FileList files={d.files} />
+            </>
+          )}
         </section>
 
         <!-- Block 13: credits and next -->
@@ -81,7 +87,7 @@ const strip = (s: string) => s.replace(/[\[\]]/g, '');
           {d.credits.length ? (
             <ul class="credits">{d.credits.map((c) => <li><strong set:html={tbd(c.name)} />: <span set:html={tbd(c.role)} /></li>)}</ul>
           ) : (
-            <p class="muted">Solo project. <span class="tbd">[Confirm, or add teammates and mentors]</span></p>
+            <p class="muted">Independent project: research, model and writing by me.</p>
           )}
         </section>
 

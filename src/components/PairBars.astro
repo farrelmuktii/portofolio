@@ -1,0 +1,56 @@
+---
+/**
+ * Static grouped bar chart for two measures across a few groups, labelled directly.
+ * Used for literacy vs inclusion. No JavaScript.
+ */
+interface Group { label: string; a: number; b: number }
+interface Props { title: string; description: string; groups: Group[]; aLabel: string; bLabel: string; unit: string; source?: string }
+const { title, description, groups, aLabel, bLabel, unit, source } = Astro.props;
+const W = 560, H = 260, base = 220, maxV = 100, barW = 64, gap = 18;
+const y = (v: number) => base - (v / maxV) * 190;
+const groupW = barW * 2 + gap;
+const startX = 60;
+const step = (W - startX - 20) / groups.length;
+---
+<figure class="pb">
+  <figcaption class="pb__title">{title}</figcaption>
+  <div class="pb__scroll">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${description}`}>
+      {[0, 25, 50, 75, 100].map((t) => (
+        <g>
+          <line x1={startX - 8} x2={W - 10} y1={y(t)} y2={y(t)} class="pb__grid" />
+          <text x={startX - 14} y={y(t) + 4} text-anchor="end" class="pb__tick">{t}</text>
+        </g>
+      ))}
+      {groups.map((g, i) => {
+        const gx = startX + i * step + (step - groupW) / 2;
+        return (
+          <g>
+            <rect x={gx} y={y(g.a)} width={barW} height={base - y(g.a)} class="pb__a" />
+            <text x={gx + barW / 2} y={y(g.a) - 6} text-anchor="middle" class="pb__val">{g.a.toFixed(1)}</text>
+            <text x={gx + barW / 2} y={base + 14} text-anchor="middle" class="pb__series">{aLabel}</text>
+            <rect x={gx + barW + gap} y={y(g.b)} width={barW} height={base - y(g.b)} class="pb__b" />
+            <text x={gx + barW + gap + barW / 2} y={y(g.b) - 6} text-anchor="middle" class="pb__val">{g.b.toFixed(1)}</text>
+            <text x={gx + barW + gap + barW / 2} y={base + 14} text-anchor="middle" class="pb__series">{bLabel}</text>
+            <text x={gx + groupW / 2} y={base + 34} text-anchor="middle" class="pb__group">{g.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <p class="pb__desc small"><span class="pb__unit">{unit}.</span> {description}{source && <> Source: {source}</>}</p>
+</figure>
+<style>
+  .pb { margin-block: var(--s-6); font-family: var(--font-sans); }
+  .pb__title { font-family: var(--font-serif); font-size: var(--step-1); font-weight: 500; margin-bottom: var(--s-3); text-wrap: balance; }
+  .pb__scroll { overflow-x: auto; }
+  .pb svg { min-width: 440px; width: 100%; height: auto; }
+  .pb__grid { stroke: var(--rule); }
+  .pb__tick, .pb__series { fill: var(--ink-muted); font-size: 12px; }
+  .pb__val { fill: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pb__group { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .pb__a { fill: color-mix(in oklab, var(--accent) 30%, var(--paper)); stroke: var(--accent); }
+  .pb__b { fill: var(--accent); }
+  .pb__desc { margin-top: var(--s-3); color: var(--ink-muted); }
+  .pb__unit { color: var(--ink); font-weight: 600; }
+</style>

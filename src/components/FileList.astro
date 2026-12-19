@@ -9,19 +9,26 @@ import { tbd, url } from '../lib/format';
 interface FileItem { label: string; type: string; size?: string; date?: string; href: string }
 interface Props { files: FileItem[] }
 const { files } = Astro.props;
-const exists = (href: string) => /^https?:/.test(href) || fs.existsSync(path.join(process.cwd(), 'public', href));
+const local = (href: string) => path.join(process.cwd(), 'public', href);
+const exists = (href: string) => /^https?:/.test(href) || fs.existsSync(local(href));
+/** File size from disk, so the label always matches the real file. */
+const sizeOf = (href: string) => {
+  if (/^https?:/.test(href) || !fs.existsSync(local(href))) return undefined;
+  const b = fs.statSync(local(href)).size;
+  return b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
+};
 ---
 {files.length === 0 ? (
   <p class="muted"><span class="tbd">[Add files: model (XLSX), report (PDF)]</span></p>
 ) : (
   <ul class="files">
     {files.map((f) => {
-      const meta = [f.type, f.size, f.date].filter(Boolean).join(', ');
+      const meta = [f.type, f.size ?? sizeOf(f.href), f.date].filter(Boolean).join(', ');
       return (
         <li class="files__item">
           {exists(f.href) ? (
-            <a class="files__link" href={url(f.href)} download={f.type !== 'Link' ? '' : undefined}>
-              <span class="files__label">Download {f.label.toLowerCase()}</span>
+            <a class="files__link" href={url(f.href)} download={f.type !== 'Link' ? '' : undefined} rel={f.type === 'Link' ? 'noopener' : undefined}>
+              <span class="files__label">{f.type === 'Link' ? f.label : `Download ${f.label}`}</span>
               <span class="files__meta small" set:html={tbd(meta)} />
             </a>
           ) : (

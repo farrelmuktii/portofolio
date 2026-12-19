@@ -34,7 +34,7 @@ Main nav (5 items + CV button): Work, Impact, Awards, About, Resume, [Download C
 | --- | --- | --- | --- |
 | Home | `/` | MVP | Built |
 | Work | `/work` (filter: Valuation / Data & Policy / Strategy, `?category=`) | MVP | Built |
-| Case study | `/work/[slug]` (13-block template) | MVP | Built, 3 placeholders |
+| Case study | `/work/[slug]` (13-block template) | MVP | Built: `antam-gold`, `alamtri-adro`, `sharia-inclusion-brief`, `oikn-memorandum` |
 | Leadership & Impact | `/impact` (map of 7 regions + list + timeline) | MVP | Built |
 | Awards | `/awards` (filters in URL: `?category=&level=&year=`) | MVP | Built |
 | About | `/about` | MVP | Built |
@@ -45,7 +45,7 @@ Main nav (5 items + CV button): Work, Impact, Awards, About, Resume, [Download C
 | Library, Notes | `/library`, `/notes` | Optional | Not yet. Launch Notes only if writing every 1–2 months |
 
 ### Home order
-1 Hero (name, positioning, status, "See case studies" + "Download CV (PDF)") → 2 Evidence strip (3–4 linked numbers) → 3 Selected work (Antam DCF, ADRO DCF, OJK dashboard) → 4 Impact snippet (mini map) → 5 Top 3 awards → 6 How I work (2–3 calm sentences) → 7 Close and contact.
+1 Hero (name, positioning, status, "See case studies" + "Download CV (PDF)") → 2 Evidence strip (3–4 linked numbers) → 3 Selected work (Antam gold, Alamtri/ADRO, sharia inclusion brief) → 4 Impact snippet (mini map) → 5 Top 3 awards → 6 How I work (2–3 calm sentences) → 7 Close and contact.
 
 ### Case study template (13 blocks)
 Blocks 1–4 serve the recruiter; 5–13 serve the analyst.
@@ -86,14 +86,15 @@ src/content/regions.json  the 7 regions (lon/lat place the map markers)
 src/data/indonesia-map.json  simplified province shapes for the impact map
 src/styles/tokens.css     colours, type, spacing, motion
 src/styles/global.css     base, buttons, chips, prose, tables, print, reduced motion
-public/files/             model and report downloads (FileList shows a placeholder until a file exists)
+public/files/             model and report downloads (FileList reads size from disk; placeholder until a file exists)
+public/images/            photos (currently low-res crops from the Ristek Open Class deck; replace with originals)
 public/cv.pdf             generated from /resume: `npm run build && npm run cv`
 docs/design-brief.md      design tokens and reasoning
 ```
 
 ## Accent colour
 
-One variable: `--accent`. Options: ink navy (default for now), forest green, oxblood. Change `accent` in `src/data/site.ts`. To preview on the live site, add `?accent=forest` (or `oxblood`, `navy`) to any URL; it sticks while browsing. `?accent=reset` clears it. All three pass WCAG AA in light and dark themes.
+One variable: `--accent`. Options: forest green (chosen, Dec 2026), ink navy, oxblood. Change `accent` in `src/data/site.ts`. To preview on the live site, add `?accent=forest` (or `oxblood`, `navy`) to any URL; it sticks while browsing. `?accent=reset` clears it. All three pass WCAG AA in light and dark themes.
 
 ## Commands
 

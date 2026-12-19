@@ -1,65 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
-import { site } from '../data/site';
 import { resume } from '../data/resume';
-import { tbd, url } from '../lib/format';
+import { url } from '../lib/format';
 ---
-<BaseLayout title="About" description="Why I work in finance, why I care about evidence, and how I approach a problem.">
+<BaseLayout title="About" description="Farrel Mukti Attallah: a finance student at Universitas Indonesia who values companies, writes policy briefs, and teaches as a volunteer across Indonesia.">
   <div class="wrap about">
     <div class="about__text">
       <h1>About</h1>
       <div class="prose">
-        <p set:html={tbd("I'm Farrel, a finance student at [university]. [One or two sentences on why finance: the moment or question that pulled you in.]")} />
-        <p set:html={tbd('[Why evidence matters to you. For example: a number only helps someone decide if they can see where it came from. That is why every case study here comes with the model and the report.]')} />
-        <p set:html={tbd('[The Indonesian context: what teaching in 7 regions taught you about how financial decisions look outside Jakarta, and how that shapes your work.]')} />
+        <p>I'm Farrel, a final-year finance student at Universitas Indonesia and a Karya Salemba Empat (KSE) scholar. I work on investment and financial analysis, with a focus on energy, mining and sustainable finance.</p>
+        <p>I didn't learn strategy in one place. I learned it along the way: in business case and essay competitions, in an internship on Nusantara's funding team, and in classrooms from Raja Ampat to Banda Neira. The road taught me to listen first, then plan with the people who live with the decision.</p>
+        <p>That is also how I approach a valuation. A number only helps someone decide if they can see where it came from, so every case study here shows its assumptions, its risks and, where I can share them, the files.</p>
       </div>
 
       <section aria-labelledby="skills-title" class="about__section">
         <h2 id="skills-title">Skills, with evidence</h2>
         <p class="muted">Each skill links to the work where I used it.</p>
         <ul class="skills">
-          <li><strong>Excel financial modelling</strong>: <a href={url('/work/antam-dcf')}>see the Antam valuation</a></li>
-          <li><strong>Equity valuation (DCF, comparables)</strong>: <a href={url('/work/adro-dcf')}>see the ADRO valuation</a></li>
-          <li><strong>Power BI dashboards</strong>: <a href={url('/work/ojk-inclusion-dashboard')}>see the OJK dashboard</a></li>
-          <li><strong>Teaching and facilitation</strong>: <a href={url('/impact')}>see the 7 regions</a></li>
-          <li set:html={tbd('[Python / data analysis]: [link to evidence]')} />
+          <li><strong>Financial modelling in Excel</strong>: <a href={url('/work/antam-gold')}>see the Antam gold model</a></li>
+          <li><strong>Equity valuation (DCF, scenarios, multiples)</strong>: <a href={url('/work/alamtri-adro')}>see the Alamtri valuation</a></li>
+          <li><strong>Policy analysis and data dashboards</strong>: <a href={url('/work/sharia-inclusion-brief')}>see the sharia inclusion brief</a></li>
+          <li><strong>Investor communication</strong>: <a href={url('/work/oikn-memorandum')}>see the OIKN memorandum</a></li>
+          <li><strong>Teaching and leading teams</strong>: <a href={url('/impact')}>see the 7 regions</a></li>
+          <li><strong>Writing</strong>: <a href={url('/awards?category=academic')}>FEB UI Most Outstanding Student in Scientific Writing (2024)</a></li>
         </ul>
+      </section>
+
+      <section aria-labelledby="speak-title" class="about__section">
+        <h2 id="speak-title">Speaking</h2>
+        <p>I speak and mentor on business cases, essays and AI. In November 2026 I taught Ristek's Open Class at Fasilkom UI on strategic partnership and scaling growth, under the theme "Think fast with AI, decide wisely as humans."</p>
       </section>
 
       <section aria-labelledby="edu-title" class="about__section">
-        <h2 id="edu-title">Education</h2>
+        <h2 id="edu-title">Education and languages</h2>
         <ul class="plain">
           {resume.education.map((e) => (
-            <li><strong set:html={tbd(e.school)} /><br /><span class="muted" set:html={tbd(`${e.degree}, ${e.dates}`)} /></li>
+            <li><strong>{e.school}</strong><br /><span class="muted">{e.degree}, {e.dates}</span></li>
           ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="lang-title" class="about__section">
-        <h2 id="lang-title">Languages</h2>
-        <ul class="plain">
-          {resume.languages.map((l) => <li set:html={tbd(l)} />)}
+          <li>{resume.languages.join(', ')}</li>
         </ul>
       </section>
 
       <p><a class="btn btn--primary" href={url('/resume')}>Read my resume</a></p>
     </div>
     <div class="about__photo">
-      <PhotoPlaceholder label={`[Portrait of ${site.shortName}: natural light, plain background, 4:5]`} />
+      <img class="portrait" src={url('/images/farrel-portrait.webp')} alt="Portrait of Farrel Mukti Attallah in a dark suit and blue tie" width="320" height="320" fetchpriority="high" />
+      <figure class="speaking">
+        <img src={url('/images/speaking.webp')} alt="Farrel speaking with a microphone in front of a presentation slide" width="178" height="240" loading="lazy" />
+        <figcaption class="small muted">Speaking at a competition talk.</figcaption>
+      </figure>
     </div>
   </div>
 </BaseLayout>
 <style>
   .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-8); padding-block: var(--s-8); }
   .about__text { display: grid; gap: var(--s-6); align-content: start; }
-  .about__photo { position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; }
-  .about__section { display: grid; gap: var(--s-3); }
+  .about__photo { position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; display: grid; gap: var(--s-6); justify-items: start; }
+  .portrait { width: min(100%, 18rem); height: auto; border-radius: 50%; background: var(--surface); }
+  .speaking { margin: 0; display: grid; gap: var(--s-2); }
+  .speaking img { width: 11rem; height: auto; border-radius: var(--radius); }
+  .about__section { display: grid; gap: var(--s-3); max-width: var(--measure); }
   .about__section h2 { font-size: var(--step-2); }
   .skills, .plain { padding-left: 1.1em; display: grid; gap: var(--s-2); max-width: var(--measure); }
   .plain { list-style: none; padding: 0; }
   @media (max-width: 52rem) {
     .about { grid-template-columns: 1fr; }
-    .about__photo { position: static; order: -1; max-width: 18rem; }
+    .about__photo { position: static; order: -1; grid-template-columns: auto auto; align-items: end; }
+    .portrait { width: 12rem; }
+    .speaking img { width: 7rem; }
   }
 </style>

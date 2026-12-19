@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { tbd, url } from '../lib/format';
+import { url } from '../lib/format';
 import CopyEmail from './CopyEmail.astro';
 interface Props { disclaimer?: boolean }
 const { disclaimer = false } = Astro.props;
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
   <div class="wrap site-footer__grid">
     <div class="site-footer__contact">
       <h2 class="site-footer__title">Get in touch</h2>
-      <p class="muted" set:html={tbd(`${site.availability} Based in ${site.city} (WIB, UTC+7).`)} />
+      <p class="muted">{site.availability} Based in {site.city} (WIB, UTC+7).</p>
       <CopyEmail />
     </div>
     <nav class="site-footer__links" aria-label="Footer">

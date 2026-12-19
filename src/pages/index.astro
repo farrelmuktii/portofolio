@@ -20,13 +20,13 @@ const awards = (await getCollection('awards'))
       <p class="hero__name">{site.name}</p>
       <h1 id="hero-title" class="hero__title">{site.headline}</h1>
       <p class="hero__sub">
-        Finance student at <Fragment set:html={tbd(site.university)} />. I build valuation models<a class="ref" href="#ev-1" aria-label="Evidence 1">1</a>,
-        policy dashboards<a class="ref" href="#ev-2" aria-label="Evidence 2">2</a>, and have taught in 7 regions of Indonesia<a class="ref" href="#ev-3" aria-label="Evidence 3">3</a>.
+        Final-year finance student at {site.university}. I value companies<a class="ref" href="#ev-1" aria-label="Evidence 1">1</a>,
+        write policy briefs on financial inclusion<a class="ref" href="#ev-2" aria-label="Evidence 2">2</a>, and have taught 800+ students in 7 regions of Indonesia<a class="ref" href="#ev-3" aria-label="Evidence 3">3</a>.
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href={url('/work')}>See case studies</a>
         <a class="btn btn--secondary btn--lg" href={url(site.cv.path)} download>
-          {site.cv.label} <span class="btn__meta" set:html={`(${tbd(site.cv.meta)})`} />
+          {site.cv.label} <span class="btn__meta">({site.cv.meta})</span>
         </a>
       </div>
       <p class="hero__status small" set:html={tbd(`${site.availability} Based in ${site.city} (WIB, UTC+7).`)} />
@@ -64,11 +64,11 @@ const awards = (await getCollection('awards'))
   <section class="section wrap impact-snip" aria-labelledby="impact-title">
     <div class="impact-snip__text">
       <h2 id="impact-title">Teaching and leading in 7 regions</h2>
-      <p class="lede">Outside the spreadsheet, I have taught and run programmes across Indonesia. Each region on the map has a short record of what I did and what changed.</p>
+      <p class="lede">Outside the spreadsheet, I volunteer as a teacher and lead education teams, from Raja Ampat to Sukabumi. Each region on the map has a short record of what I did.</p>
       <dl class="agg">
         <div><dt>Regions</dt><dd class="num">7</dd></div>
-        <div><dt>People reached</dt><dd class="num"><span class="tbd">[N]</span></dd></div>
-        <div><dt>Years</dt><dd class="num"><span class="tbd">[YYYY–YYYY]</span></dd></div>
+        <div><dt>Students taught</dt><dd class="num">800+</dd></div>
+        <div><dt>Programmes</dt><dd class="num">9</dd></div>
       </dl>
       <a class="link" href={url('/impact')}>See the 7 regions<span class="arrow" aria-hidden="true">&nbsp;→</span></a>
     </div>
@@ -102,7 +102,7 @@ const awards = (await getCollection('awards'))
 
   <!-- 7. Close and contact -->
   <section class="section wrap close" aria-labelledby="close-title">
-    <h2 id="close-title">If you are hiring for <span class="tbd">[banking, consulting or investment]</span> roles, I would like to hear from you.</h2>
+    <h2 id="close-title">If you are hiring in investment, energy or mining finance, I would like to hear from you.</h2>
     <p class="lede">Email is the fastest way to reach me. I usually reply within 2 working days.</p>
     <div class="close__actions">
       <CopyEmail size="lg" />

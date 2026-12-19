@@ -21,8 +21,8 @@ Accent options (Panduan v2, 5.1). Contrast measured against paper and with white
 
 | Option | Light | White on it | Dark theme tint | On dark paper |
 | --- | --- | --- | --- | --- |
-| Ink navy (current default) | `#1f3a5f` | 11.5:1 | `#9dbde6` | 9.3:1 |
-| Forest green | `#2a5a3c` | 8.0:1 | `#94c9a5` | 9.6:1 |
+| Ink navy | `#1f3a5f` | 11.5:1 | `#9dbde6` | 9.3:1 |
+| Forest green (chosen) | `#2a5a3c` | 8.0:1 | `#94c9a5` | 9.6:1 |
 | Oxblood | `#6d2330` | 10.9:1 | `#e7a1ab` | 8.6:1 |
 
 Placeholders use a soft yellow highlight (`--tbd-bg`) so unconfirmed content cannot slip into launch unnoticed.

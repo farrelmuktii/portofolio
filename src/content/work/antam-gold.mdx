@@ -1,0 +1,108 @@
+---
+title: "Antam's gold business is worth about Rp23 trillion, and part of its 2025 profit jump was only a price effect"
+shortTitle: "Antam gold business"
+summary: "An investment note on Antam's gold business that separates the margin Antam keeps from gains on rising gold prices, then values the business with a three-scenario DCF."
+question: "What is Antam's gold business worth, and how much of its 2025 profit will last?"
+category: "Valuation"
+tags: ["DCF", "Gold", "Mining", "IDX"]
+tldr:
+  - "Question: profit per gram doubled in 2025 while volume fell 15%. How much of that will last, and what is the gold business worth?"
+  - "Answer: about Rp23.0 trillion in the base case (range Rp14.5–35.6 trillion). An estimated 24–49% of 2025 profit per gram came from gold price gains on inventory."
+  - "Confidence: medium. The result rests on a lasting margin of Rp105,000 per gram and 40 tonnes a year by 2031, with a 14.5% WACC."
+role: "Sole author"
+context: "Independent investment note (personal project)"
+duration: "2026"
+tools: ["Excel", "Public filings"]
+date: 2026-11-17
+keyNumbers:
+  - { label: "Gold business value, base case", value: "Rp23.0T", note: "Range Rp14.5–35.6T across three scenarios" }
+  - { label: "Lasting margin per gram, 2025", value: "Rp106k", note: "Out of Rp168k reported; midpoint of my estimate" }
+  - { label: "Share of 2025 profit per gram from price gains", value: "24–49%", note: "Gold price rose 65% in 2025" }
+  - { label: "WACC / terminal growth", value: "14.5% / 3.5%", note: "WACC = the average cost of the company's funding" }
+  - { label: "EV/EBITDA 2026E, base case", value: "5.1x", note: "vs 4.9x for peer HRTA (BRI Danareksa)" }
+files:
+  - { label: "investment note (PDF, in Indonesian)", type: "PDF", date: "Nov 2026", href: "/files/antam-investment-note.pdf" }
+  - { label: "valuation model", type: "XLSX", date: "Nov 2026", href: "/files/antam-model.xlsx" }
+credits: []
+featured: true
+order: 1
+isValuation: true
+---
+import FootballField from '../../components/FootballField.astro';
+import SensitivityTable from '../../components/SensitivityTable.astro';
+import Sidenote from '../../components/Sidenote.astro';
+
+## Context and question
+
+Antam buys almost all the gold it sells. Its own mine produced 0.74 tonnes of the 37.4 tonnes sold in 2025; the rest came from Freeport, private miners, customer buybacks and imports. So the gold business depends on two things: how many grams it sells, and how much it earns on each gram.
+
+In 2025, operating profit from gold rose 74% to Rp6.28 trillion while volume fell 15%. Profit per gram doubled, from Rp82,000 to Rp168,000. The financial statements do not explain why. This note asks how much of that jump will last, and what the business is worth if it does not.
+
+## Approach
+
+I tested whether rising prices inflated 2025 profit. Inventory turns over in about 32 days, and Antam uses weighted-average cost, so its cost of stock lags the selling price by half a month to a month.<Sidenote>When the gold price rises 65% in a year, stock bought a month earlier is sold at the new price. That gain is real but does not repeat unless prices keep rising as fast.</Sidenote> With the price rising Rp82,000 a month in 2025, this price effect comes to Rp41,000–82,000 per gram. The rest, Rp86,000–127,000, is the margin Antam keeps.
+
+I then valued the gold segment with a five-year DCF (2027–2031) on that lasting margin, before head-office costs, and checked it against a peer multiple.
+
+| Assumption | Low / Base / High | Basis |
+| --- | ---: | --- |
+| Volume in 2031 (tonnes) | 32 / 40 / 47 | 43.8 in 2024, 37.4 in 2025, 33.6 for 2026 annualised |
+| Lasting margin from 2027 (Rp '000/gram) | 80 / 105 / 130 | 2025 estimate 86–127 (midpoint 106) |
+| Selling price growth a year | −5% / +2% / +6% | 9M 2026 price up 53% on the 2025 average |
+| Working capital / revenue | 10% / 8% / 6% | 8.0% (Dec 2025), 10.9% (9M 2026 annualised) |
+| WACC | 14.5% | Cost of equity 15.4%, debt 10% of funding |
+| Long-term growth (g) | 3.5% | Below the 10-year government bond yield of 7.7% |
+
+## Core chart
+
+<FootballField
+  title="Four ways of valuing the gold business meet around Rp23 trillion"
+  unit="Enterprise value of the gold business, Rp trillion, at 31 Dec 2026, before head-office costs"
+  description="The three-scenario DCF gives 14.5 to 35.6 with a base case of 23.0. Moving WACC and growth in the base case gives 18.8 to 30.1. Moving profit per gram from Rp60,000 to Rp168,000 gives 11.0 to 37.7. Valuing it at the peer multiple of 4.9 times EBITDA gives 17.8 to 28.0. Dots mark midpoints."
+  source="author's model; BRI Danareksa (HRTA multiple)."
+  min={0}
+  max={40}
+  ticks={[0, 10, 20, 30, 40]}
+  rows={[
+    { label: 'DCF, three scenarios', low: 14.5, high: 35.6, mid: 23.0 },
+    { label: 'DCF base, WACC and g moved', low: 18.8, high: 30.1, mid: 23.0 },
+    { label: 'DCF base, profit/gram Rp60–168k', low: 11.0, high: 37.7, mid: 23.0 },
+    { label: 'Peer multiple, 4.9x EBITDA', low: 17.8, high: 28.0 },
+  ]}
+/>
+
+## Sensitivity
+
+The value is far more sensitive to volume and margin than to the discount rate: moving WACC and growth only spans Rp18.8–30.1 trillion. The table shows the enterprise value of the gold business for volume (rows) and profit per gram (columns). The base case is outlined; Rp168,000 is the profit per gram reported for 2025.
+
+<SensitivityTable
+  caption="Gold business value (Rp trillion) by volume and profit per gram (Rp '000)"
+  corner="Volume \ Rp/gram"
+  waccs={['−20%', '−10%', 'Base', '+10%', '+20%']}
+  growths={['60', '85', '109', '140', '168']}
+  rows={[
+    ['9.9', '14.8', '19.5', '25.8', '31.3'],
+    ['10.4', '16.0', '21.3', '28.3', '34.5'],
+    ['11.0', '17.2', '23.0', '30.8', '37.7'],
+    ['11.5', '18.3', '24.7', '33.3', '41.0'],
+    ['12.0', '19.5', '26.5', '35.8', '44.2'],
+  ]}
+  base={[2, 2]}
+/>
+
+## What it means
+
+Use the lasting margin, not reported 2025 profit, to judge the future. The business did improve (the lasting margin rose about 61%), but roughly a third of 2025 profit per gram came from prices. Antam's market enterprise value is Rp61.8 trillion; after the gold business and head-office costs, the market implies Rp52.9 trillion for nickel and bauxite, about 10.7 times their 2025 operating profit. Either the market values gold above this DCF, or it is paying for nickel profit that has not happened yet.
+
+I suggest three steps: add about 4 tonnes a year of domestic supply (worth about Rp1.8 trillion), protect the margin through branded and direct channels (each Rp10,000 per gram is worth about Rp2.5 trillion), and cut inventory days from 32 to 20 (frees about Rp2.0 trillion of cash).
+
+## Risks and limitations
+
+- **Freeport supply.** The 2026 target is 26 tonnes, but only 9 tonnes were bought by August. Low-case volume gives Rp14.5 trillion.
+- **The price effect is an estimate.** No public data separates inventory gains from margin. Hedging, cost allocation or uneven price rises could change it.
+- **How to prove me wrong:** if 2026 gold profit stays above Rp150,000 per gram while prices rise far more slowly than 65%, my hypothesis is wrong and the base case is too low.
+- **One peer only**, and 2026 figures are unaudited nine-month data.
+
+## What I would change
+
+I would collect multiples from more gold refiners and traders instead of relying on one, and find out why the gold segment's liabilities fell from Rp5.40 trillion to Rp1.73 trillion in 2025, which the model leaves out.

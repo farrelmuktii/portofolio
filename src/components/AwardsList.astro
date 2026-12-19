@@ -44,16 +44,12 @@ const total = sorted.length;
         <div class="award__main">
           <h3 class="award__title" set:html={tbd(a.data.title)} />
           <p class="award__line"><Fragment set:html={tbd(a.data.rank)} />, <Fragment set:html={tbd(a.data.organizer)} /></p>
-          <p class="award__took small muted" set:html={tbd(a.data.whatItTook)} />
+          {a.data.whatItTook && <p class="award__took small muted" set:html={tbd(a.data.whatItTook)} />}
         </div>
         <div class="award__side small">
           <span class="award__tag">{a.data.level}</span>
           <span class="award__tag">{a.data.category}</span>
-          {a.data.certificate ? (
-            <a class="link" href={a.data.certificate}>View certificate</a>
-          ) : (
-            <span class="tbd">[certificate link]</span>
-          )}
+          {a.data.certificate && <a class="link" href={a.data.certificate}>View certificate</a>}
         </div>
       </li>
     ))}
